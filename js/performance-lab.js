@@ -189,7 +189,17 @@
   document.addEventListener("input", (e) => {
     if (e.target.id === "pl-n") {
       perfState.n = Number(e.target.value);
-      renderPerfLab();
+      const m = calcMetrics(perfState);
+      const lbl = document.getElementById("pl-n-lbl");
+      const box = document.getElementById("pl-metrics-box");
+      if (lbl) lbl.textContent = String(perfState.n);
+      if (box) {
+        box.innerHTML = `
+          <div class="stat-card"><div class="stat-big">${Math.round(m.totalScoreEntries).toLocaleString()}</div><div>Active Score Entries (1 Layer)</div></div>
+          <div class="stat-card"><div class="stat-big">${m.peakMatrixMB.toFixed(2)} MB</div><div>Estimated Peak Attention Buffer (Dense Math: ${m.denseMB.toFixed(2)} MB)</div></div>
+          <div class="stat-card"><div class="stat-big">${m.scoreGflops.toFixed(2)} GF</div><div>Score O(n²d_k) Estimate (Full Layer w/ Proj+AV: ${m.totalGflops.toFixed(2)} GF)</div></div>
+          <div class="stat-card"><div class="stat-big">${m.relScale.toFixed(1)}×</div><div>Quadratic Growth vs. n = 512</div></div>`;
+      }
     }
   });
 
