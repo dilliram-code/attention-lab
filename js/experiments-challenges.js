@@ -260,7 +260,9 @@
                     (val, c) =>
                       `<input type="number" step="1" min="-5" max="5" value="${val}" data-ch3-mat="W" data-r="${r}" data-c="${c}" aria-label="W row ${r + 1} col ${c + 1}">`
                   )
-                  .join("")}
+                  .join("")
+              )
+              .join("")}
           </div>
         </div>
       </div>
