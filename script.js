@@ -1993,10 +1993,10 @@
         return `
           <p>Because every token attends to every other token, the attention matrix has size <code>n × n</code>. Doubling sequence length quadruples memory and compute!</p>
           <div class="slider-control-row">
-            <label for="s14-seq-slider">Sequence Length <strong>n</strong>: <span class="mono-badge">${n} tokens</span></label>
+            <label for="s14-seq-slider">Sequence Length <strong>n</strong>: <span id="s14-seq-val" class="mono-badge">${n} tokens</span></label>
             <input id="s14-seq-slider" type="range" min="128" max="8192" step="128" value="${n}">
           </div>
-          <div class="dim-calc-line">Attention matrix cells (n²): <strong>${cells.toLocaleString()}</strong> (~<strong>${mb} MB</strong> per single head layer in fp32)</div>`;
+          <div id="s14-seq-calc" class="dim-calc-line">Attention matrix cells (n²): <strong>${cells.toLocaleString()}</strong> (~<strong>${mb} MB</strong> per single head layer in fp32)</div>`;
       },
     },
     {
@@ -2619,7 +2619,7 @@
         } else {
           appState.m4K[appState.m4KeyIdx][dim] = val;
         }
-        renderModule4();
+        renderModule4(false, false);
         return;
       }
 
@@ -2629,7 +2629,7 @@
         const parsed = Number(t.value);
         if (Number.isFinite(parsed)) {
           appState.m6Scores[idx] = Math.max(-10, Math.min(15, parsed));
-          renderModule6();
+          renderModule6(false);
         }
         return;
       }
@@ -2648,7 +2648,7 @@
         } else {
           appState.m7Weights[idx] = newW;
         }
-        renderModule7();
+        renderModule7(false);
         return;
       }
       if (t.dataset.m7V !== undefined) {
@@ -2657,7 +2657,7 @@
         const val = Number(t.value);
         if (Number.isFinite(val)) {
           appState.m7Values[i][d] = val;
-          renderModule7();
+          renderModule7(false);
         }
         return;
       }
@@ -2678,11 +2678,37 @@
       // Section 14 sequence length slider
       if (t.id === "s14-seq-slider") {
         appState.s14SeqLen = Number(t.value);
-        renderAdvancedSection();
+        const n = appState.s14SeqLen;
+        const cells = n * n;
+        const mb = ((cells * 4) / (1024 * 1024)).toFixed(2);
+        const valEl = document.getElementById("s14-seq-val");
+        const calcEl = document.getElementById("s14-seq-calc");
+        if (valEl) valEl.textContent = `${n} tokens`;
+        if (calcEl) {
+          calcEl.innerHTML = `Attention matrix cells (n²): <strong>${cells.toLocaleString()}</strong> (~<strong>${mb} MB</strong> per single head layer in fp32)`;
+        }
       }
     });
 
-    // Scrollspy for Sidebar Active Highlight
+    const SECTION_GUIDES = {
+      "module-1": ["Module 1: What is Attention?", "Every token gathers context from other tokens using mathematical compatibility scores, not human comprehension."],
+      "module-2": ["Module 2: Tokens & Embeddings", "Words split into tokens, map to integer IDs, and look up numeric embedding vectors."],
+      "module-3": ["Module 3: Query, Key & Value", "Each token projects into Q (what I seek), K (what I label), and V (what I contribute)."],
+      "module-4": ["Module 4: Attention Scores", "Dot products Q·Kᵀ measure vector alignment, then scale by √d_k."],
+      "module-5": ["Module 5: Why Divide by √d_k?", "Scaling keeps score variance near 1 so softmax doesn't saturate and kill gradients."],
+      "module-6": ["Module 6: Softmax Weights", "Exponentials and normalization turn any row of scores into positive weights summing to 1.00."],
+      "module-7": ["Module 7: Weighted Sum", "Output = αV blends all Value vectors proportionally to their attention weights."],
+      "e2e-calculator": ["End-to-End Calculator", "Edit X, W_Q, W_K, or W_V and inspect every intermediate matrix from start to finish."],
+      "attention-heatmap-section": ["Attention Heatmap", "Each row shows how strongly one Query token attends across every Key token."],
+      "sentence-viz-section": ["Sentence Attention", "Switch Query tokens to compare arc weights and the live weighted Value output."],
+      "self-vs-cross": ["Self vs Cross-Attention", "Self-attention uses one sequence for Q, K, V; cross-attention takes Q from the decoder and K, V from the encoder."],
+      "causal-masking": ["Causal Masking", "Adding −∞ to future positions before softmax guarantees autoregressive models cannot peek ahead."],
+      "multi-head": ["Multi-Head Attention", "Multiple heads run in parallel to capture different patterns, then concatenate before W_O."],
+      "final-quiz": ["Mastery Check", "Review your quiz scores and completed sections across the full learning path."],
+      "explore-further": ["Explore Further", "Discover Positional Encoding, RoPE, O(n²) scaling, FlashAttention, KV Cache, GQA, and MQA."],
+    };
+
+    // Scrollspy for Sidebar Active Highlight + Context Guide Sync
     const sections = document.querySelectorAll(".lesson-section[data-module]");
     if ("IntersectionObserver" in window && sections.length > 0) {
       const observer = new IntersectionObserver(
@@ -2693,6 +2719,13 @@
               document.querySelectorAll(".nav-link[data-section]").forEach((link) => {
                 link.classList.toggle("active", link.dataset.section === id);
               });
+              const guide = SECTION_GUIDES[id];
+              if (guide) {
+                const tEl = document.getElementById("inspector-title");
+                const sEl = document.getElementById("inspector-summary");
+                if (tEl) tEl.textContent = guide[0];
+                if (sEl) sEl.textContent = guide[1];
+              }
             }
           });
         },
@@ -2706,5 +2739,10 @@
   document.addEventListener("DOMContentLoaded", () => {
     setupEventListeners();
     renderAll();
+  });
+
+  window.addEventListener("load", () => {
+    typesetMath(document.body);
+    if (window.lucide) window.lucide.createIcons();
   });
 })();
