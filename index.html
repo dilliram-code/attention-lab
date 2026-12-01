@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How a Transformer Pays Attention — Interactive Self-Attention Explainer</title>
-  <meta name="description" content="Learn the Transformer Self-Attention mechanism from absolute fundamentals to mathematical implementation with interactive simulations, live matrix calculations, and step-by-step JavaScript.">
+  <title>ATTENTIO — Understand Attention. Explore Transformers. Learn by Experimenting.</title>
+  <meta name="description" content="ATTENTIO: Complete interactive Transformer attention textbook, mathematical playground, formula explorer, glossary, and challenge platform.">
   <meta name="color-scheme" content="dark light">
   <script>
     (function () {
@@ -37,9 +37,17 @@
   <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/learning.css">
+
+  <!-- Core Engine & Modular Add-On Scripts (file:// compatible) -->
   <script defer src="script.js"></script>
+  <script defer src="js/chapters-part1.js"></script>
+  <script defer src="js/chapters-part2.js"></script>
+  <script defer src="js/glossary-formulas.js"></script>
+  <script defer src="js/experiments-challenges.js"></script>
+  <script defer src="js/search-progress.js"></script>
 </head>
-<body>
+<body data-learning-mode="full" data-font-size="md" data-reading-width="comfort">
   <a href="#main-content" class="skip-link">Skip to main learning content</a>
 
   <!-- Top Navigation Bar -->
@@ -52,15 +60,31 @@
         <a href="#hero" class="brand-logo">
           <span class="brand-badge" aria-hidden="true">α</span>
           <span class="brand-text">
-            <strong>Attention Lab</strong>
-            <small>Self-Attention, Worked Out by Hand</small>
+            <strong>ATTENTIO</strong>
+            <small>Understand Attention. Explore Transformers.</small>
           </span>
         </a>
       </div>
 
+      <!-- Mode Switcher: Full Course | Learn Mode | Playground Mode -->
+      <div class="mode-switcher" role="group" aria-label="Learning mode">
+        <button type="button" class="mode-btn active" data-mode="full" aria-pressed="true" title="Show textbook chapters and interactive playgrounds together">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          <span class="mode-label-text">Full Course</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="learn" aria-pressed="false" title="Focus on structured textbook chapters">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span class="mode-label-text">Learn Mode</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="playground" aria-pressed="false" title="Focus on interactive simulators and calculators">
+          <i data-lucide="flask-conical" aria-hidden="true"></i>
+          <span class="mode-label-text">Playground</span>
+        </button>
+      </div>
+
       <div class="top-nav-progress" aria-label="Learning progress">
         <div class="progress-meta">
-          <span id="global-progress-label">0 of 11 sections explored</span>
+          <span id="global-progress-label">0 of 22 sections completed</span>
           <span id="global-quiz-score" class="score-pill">Quiz: 0/0</span>
         </div>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress-bar">
@@ -69,6 +93,13 @@
       </div>
 
       <div class="top-nav-actions">
+        <button type="button" id="search-open-btn" class="btn btn-ghost btn-sm" title="Search chapters, formulas, and glossary (Shortcut: /)">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <span class="hide-sm">Search</span>
+        </button>
+        <button type="button" id="reading-prefs-open" class="icon-btn" title="Reading preferences (font size, width, TOC)" aria-label="Reading preferences">
+          <i data-lucide="sliders" aria-hidden="true"></i>
+        </button>
         <button type="button" id="js-sandbox-open" class="btn btn-ghost btn-sm" title="Inspect live JavaScript math functions">
           <i data-lucide="code-2" aria-hidden="true"></i>
           <span class="hide-sm">JS Engine</span>
@@ -89,137 +120,76 @@
     </div>
   </header>
 
+  <div class="reading-progress-strip" aria-hidden="true">
+    <div class="reading-progress-strip-fill" id="reading-progress-strip-fill"></div>
+  </div>
+
   <!-- App Shell: Left Sidebar + Main Content + Right Contextual Inspector -->
   <div class="app-shell" id="app-shell">
     <!-- Left Learning Sidebar -->
-    <aside id="left-sidebar" class="left-sidebar" aria-label="Lesson navigation">
+    <aside id="left-sidebar" class="left-sidebar" aria-label="Course curriculum navigation">
       <div class="sidebar-header">
-        <h2>Learning Path</h2>
+        <h2>Curriculum</h2>
         <button type="button" id="mobile-nav-close" class="icon-btn mobile-only" aria-label="Close navigation menu">
           <i data-lucide="x" aria-hidden="true"></i>
         </button>
       </div>
 
       <nav aria-label="Course modules">
-        <div class="nav-group-label">Foundations</div>
+        <div class="nav-group-label">1. Foundations</div>
         <ul class="sidebar-nav-list" id="sidebar-nav-list">
-          <li>
-            <a href="#module-1" class="nav-link active" data-section="module-1">
-              <span class="step-dot" aria-hidden="true">1</span>
-              <span class="nav-title">What is Attention?</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#module-2" class="nav-link" data-section="module-2">
-              <span class="step-dot" aria-hidden="true">2</span>
-              <span class="nav-title">What Are Tokens?</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#module-3" class="nav-link" data-section="module-3">
-              <span class="step-dot" aria-hidden="true">3</span>
-              <span class="nav-title">Query, Key &amp; Value</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
+          <li><a href="#module-1" class="nav-link active" data-section="module-1"><span class="step-dot">1</span><span class="nav-title">Ch 1: Foundations of Attention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-2" class="nav-link" data-section="module-2"><span class="step-dot">2</span><span class="nav-title">Ch 2: Words to Embeddings</span><span class="step-check">✓</span></a></li>
         </ul>
 
-        <div class="nav-group-label">The 4-Step Math</div>
+        <div class="nav-group-label">2. Mathematical Foundations</div>
         <ul class="sidebar-nav-list">
-          <li>
-            <a href="#module-4" class="nav-link" data-section="module-4">
-              <span class="step-dot" aria-hidden="true">4</span>
-              <span class="nav-title">Step 1: Attention Scores</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#module-5" class="nav-link" data-section="module-5">
-              <span class="step-dot" aria-hidden="true">5</span>
-              <span class="nav-title">Step 2: Scaling by √d_k</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#module-6" class="nav-link" data-section="module-6">
-              <span class="step-dot" aria-hidden="true">6</span>
-              <span class="nav-title">Step 3: Softmax Weights</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#module-7" class="nav-link" data-section="module-7">
-              <span class="step-dot" aria-hidden="true">7</span>
-              <span class="nav-title">Step 4: Weighted Sum</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
+          <li><a href="#module-3" class="nav-link" data-section="module-3"><span class="step-dot">3</span><span class="nav-title">Ch 3: Query, Key &amp; Value</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-4" class="nav-link" data-section="module-4"><span class="step-dot">4</span><span class="nav-title">Ch 4: Dot-Product &amp; Scores</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-5" class="nav-link" data-section="module-5"><span class="step-dot">4b</span><span class="nav-title">Scaling by √d_k Lab</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-6" class="nav-link" data-section="module-6"><span class="step-dot">5</span><span class="nav-title">Ch 5: Softmax Distributions</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-7" class="nav-link" data-section="module-7"><span class="step-dot">6</span><span class="nav-title">Ch 6: Value Aggregation</span><span class="step-check">✓</span></a></li>
         </ul>
 
-        <div class="nav-group-label">Interactive Lab</div>
+        <div class="nav-group-label">3. Core Attention</div>
         <ul class="sidebar-nav-list">
-          <li>
-            <a href="#e2e-calculator" class="nav-link" data-section="e2e-calculator">
-              <span class="step-dot" aria-hidden="true">8</span>
-              <span class="nav-title">End-to-End Calculator</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#attention-heatmap-section" class="nav-link" data-section="attention-heatmap-section">
-              <span class="step-dot" aria-hidden="true">9</span>
-              <span class="nav-title">Attention Heatmap</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#sentence-viz-section" class="nav-link" data-section="sentence-viz-section">
-              <span class="step-dot" aria-hidden="true">10</span>
-              <span class="nav-title">Sentence Attention</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
+          <li><a href="#e2e-calculator" class="nav-link" data-section="e2e-calculator"><span class="step-dot">7</span><span class="nav-title">Ch 7: Full Self-Attention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#attention-heatmap-section" class="nav-link" data-section="attention-heatmap-section"><span class="step-dot">H</span><span class="nav-title">Attention Heatmap</span><span class="step-check">✓</span></a></li>
+          <li><a href="#sentence-viz-section" class="nav-link" data-section="sentence-viz-section"><span class="step-dot">S</span><span class="nav-title">Sentence Attention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#flow-and-comparison" class="nav-link" data-section="flow-and-comparison"><span class="step-dot">F</span><span class="nav-title">Flow &amp; Matrix Compare</span><span class="step-check">✓</span></a></li>
         </ul>
 
-        <div class="nav-group-label">Architectures &amp; Beyond</div>
+        <div class="nav-group-label">4. Transformer Architecture</div>
         <ul class="sidebar-nav-list">
-          <li>
-            <a href="#self-vs-cross" class="nav-link" data-section="self-vs-cross">
-              <span class="step-dot" aria-hidden="true">11</span>
-              <span class="nav-title">Self vs Cross-Attention</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#causal-masking" class="nav-link" data-section="causal-masking">
-              <span class="step-dot" aria-hidden="true">12</span>
-              <span class="nav-title">Causal Masking</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#multi-head" class="nav-link" data-section="multi-head">
-              <span class="step-dot" aria-hidden="true">13</span>
-              <span class="nav-title">Multi-Head Attention</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#final-quiz" class="nav-link" data-section="final-quiz">
-              <span class="step-dot" aria-hidden="true">★</span>
-              <span class="nav-title">Mastery Check</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
-          <li>
-            <a href="#explore-further" class="nav-link" data-section="explore-further">
-              <span class="step-dot" aria-hidden="true">+</span>
-              <span class="nav-title">Explore Further</span>
-              <span class="step-check" aria-label="Completed">✓</span>
-            </a>
-          </li>
+          <li><a href="#self-vs-cross" class="nav-link" data-section="self-vs-cross"><span class="step-dot">8</span><span class="nav-title">Ch 8: Self vs Cross-Attention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#causal-masking" class="nav-link" data-section="causal-masking"><span class="step-dot">9</span><span class="nav-title">Ch 9: Causal Masking</span><span class="step-check">✓</span></a></li>
+          <li><a href="#multi-head" class="nav-link" data-section="multi-head"><span class="step-dot">10</span><span class="nav-title">Ch 10: Multi-Head Attention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-11" class="nav-link" data-section="chapter-11"><span class="step-dot">11</span><span class="nav-title">Ch 11: Positional Encoding</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-12" class="nav-link" data-section="chapter-12"><span class="step-dot">12</span><span class="nav-title">Ch 12: Transformer Blocks</span><span class="step-check">✓</span></a></li>
+        </ul>
+
+        <div class="nav-group-label">5. Efficient Attention</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#chapter-13" class="nav-link" data-section="chapter-13"><span class="step-dot">13</span><span class="nav-title">Ch 13: Attention Complexity</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-14" class="nav-link" data-section="chapter-14"><span class="step-dot">14</span><span class="nav-title">Ch 14: KV Cache</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-15" class="nav-link" data-section="chapter-15"><span class="step-dot">15</span><span class="nav-title">Ch 15: MQA &amp; GQA</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-16" class="nav-link" data-section="chapter-16"><span class="step-dot">16</span><span class="nav-title">Ch 16: FlashAttention</span><span class="step-check">✓</span></a></li>
+        </ul>
+
+        <div class="nav-group-label">6. Advanced Exploration</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#chapter-17" class="nav-link" data-section="chapter-17"><span class="step-dot">17</span><span class="nav-title">Ch 17: Limitations</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-18" class="nav-link" data-section="chapter-18"><span class="step-dot">18</span><span class="nav-title">Ch 18: Applications</span><span class="step-check">✓</span></a></li>
+        </ul>
+
+        <div class="nav-group-label">7. Reference &amp; Practice</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#what-if-lab" class="nav-link" data-section="what-if-lab"><span class="step-dot">?</span><span class="nav-title">What-If Experiments</span><span class="step-check">✓</span></a></li>
+          <li><a href="#architecture-explorer" class="nav-link" data-section="architecture-explorer"><span class="step-dot">A</span><span class="nav-title">Architecture Explorer</span><span class="step-check">✓</span></a></li>
+          <li><a href="#formula-explorer" class="nav-link" data-section="formula-explorer"><span class="step-dot">Σ</span><span class="nav-title">Formula Library</span><span class="step-check">✓</span></a></li>
+          <li><a href="#glossary-section" class="nav-link" data-section="glossary-section"><span class="step-dot">G</span><span class="nav-title">Glossary (30+ Terms)</span><span class="step-check">✓</span></a></li>
+          <li><a href="#challenges-section" class="nav-link" data-section="challenges-section"><span class="step-dot">⚡</span><span class="nav-title">Attention Challenges</span><span class="step-check">✓</span></a></li>
+          <li><a href="#learning-dashboard" class="nav-link" data-section="learning-dashboard"><span class="step-dot">★</span><span class="nav-title">Learning Dashboard</span><span class="step-check">✓</span></a></li>
         </ul>
       </nav>
 
@@ -236,12 +206,12 @@
       <!-- HERO SECTION -->
       <section id="hero" class="hero-card">
         <div class="hero-eyebrow">
-          <span class="pill pill-cyan">Interactive Tutorial &amp; Live Math Simulator</span>
-          <span class="pill pill-green">Zero Prerequisites</span>
+          <span class="pill pill-cyan">ATTENTIO · Interactive Textbook &amp; AI Playground</span>
+          <span class="pill pill-green">18 Structured Chapters · Zero Prerequisites</span>
         </div>
-        <h1>How a Transformer Pays Attention</h1>
+        <h1>Understand Attention. Explore Transformers. Learn by Experimenting.</h1>
         <p class="hero-subtitle">
-          <strong>Self-attention, worked out by hand.</strong> Go from plain English to exact matrix math — every score, probability, and weighted vector below is computed live in your browser using pure JavaScript.
+          A complete self-study course on the <strong>Transformer Self-Attention Mechanism</strong>. Switch freely between <strong>Learn Mode</strong> (university-style textbook chapters, derivations, and worked examples) and <strong>Playground Mode</strong> (live matrix calculators, simulators, and what-if labs).
         </p>
 
         <div class="hero-formula-banner">
@@ -252,252 +222,191 @@
         </div>
 
         <div class="workflow-strip" aria-label="Four-step self-attention overview">
-          <a href="#module-3" class="workflow-pill">
-            <span class="wf-num">0</span>
-            <span>Create <strong class="c-q">Q</strong>, <strong class="c-k">K</strong>, <strong class="c-v">V</strong></span>
-          </a>
+          <a href="#module-3" class="workflow-pill"><span class="wf-num">0</span><span>Create <strong class="c-q">Q</strong>, <strong class="c-k">K</strong>, <strong class="c-v">V</strong></span></a>
           <span class="wf-arrow" aria-hidden="true">→</span>
-          <a href="#module-4" class="workflow-pill">
-            <span class="wf-num">1</span>
-            <span>Dot Product <strong class="c-q">Q</strong><strong class="c-k">Kᵀ</strong></span>
-          </a>
+          <a href="#module-4" class="workflow-pill"><span class="wf-num">1</span><span>Dot Product <strong class="c-q">Q</strong><strong class="c-k">Kᵀ</strong></span></a>
           <span class="wf-arrow" aria-hidden="true">→</span>
-          <a href="#module-5" class="workflow-pill">
-            <span class="wf-num">2</span>
-            <span>Scale by <strong>√d<sub>k</sub></strong></span>
-          </a>
+          <a href="#module-5" class="workflow-pill"><span class="wf-num">2</span><span>Scale by <strong>√d<sub>k</sub></strong></span></a>
           <span class="wf-arrow" aria-hidden="true">→</span>
-          <a href="#module-6" class="workflow-pill">
-            <span class="wf-num">3</span>
-            <span><strong>Softmax</strong></span>
-          </a>
+          <a href="#module-6" class="workflow-pill"><span class="wf-num">3</span><span><strong>Softmax</strong></span></a>
           <span class="wf-arrow" aria-hidden="true">→</span>
-          <a href="#module-7" class="workflow-pill">
-            <span class="wf-num">4</span>
-            <span>Mix <strong class="c-v">V</strong> Vectors</span>
-          </a>
+          <a href="#module-7" class="workflow-pill"><span class="wf-num">4</span><span>Mix <strong class="c-v">V</strong> Vectors</span></a>
         </div>
 
         <div class="hero-cta-row">
-          <a href="#module-1" class="btn btn-primary">
-            <i data-lucide="play" aria-hidden="true"></i>
-            Start From Zero
-          </a>
-          <a href="#e2e-calculator" class="btn btn-secondary">
-            <i data-lucide="calculator" aria-hidden="true"></i>
-            Jump to 3-Token Calculator
-          </a>
+          <a href="#module-1" class="btn btn-primary"><i data-lucide="book-open" aria-hidden="true"></i> Start Chapter 1</a>
+          <a href="#e2e-calculator" class="btn btn-secondary"><i data-lucide="calculator" aria-hidden="true"></i> Open 3-Token Calculator</a>
+          <a href="#challenges-section" class="btn btn-outline"><i data-lucide="trophy" aria-hidden="true"></i> Try Challenges</a>
+          <button type="button" id="resume-reading-btn" class="btn btn-ghost" hidden><i data-lucide="history" aria-hidden="true"></i> Resume Last Chapter</button>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- MODULE 1: WHAT IS ATTENTION? -->
+      <!-- CHAPTER 1 / MODULE 1: FOUNDATIONS OF ATTENTION -->
       <!-- ========================================================= -->
       <section id="module-1" class="lesson-section" data-module="module-1">
         <div class="section-header">
           <div>
-            <span class="module-tag">Module 1 · Intuition</span>
-            <h2>What is Attention?</h2>
+            <span class="module-tag">Chapter 1 · Foundations</span>
+            <h2>Foundations of Attention Mechanisms</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="module-1">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <div class="question-callout">
-          <h3>Why does a Transformer need attention?</h3>
-          <p>
-            Words change meaning depending on their neighbors. Read this sentence carefully:
-          </p>
-          <blockquote class="sample-sentence-quote">
-            “The cat sat on the mat because <strong>it</strong> was tired.”
-          </blockquote>
-          <p class="prompt-question">
-            <strong>Ask yourself:</strong> What does the word <strong>“it”</strong> refer to? Click any token below — start with <strong>“it”</strong>!
-          </p>
-        </div>
+        <!-- Learn Mode: Full Textbook Chapter 1 -->
+        <div class="chapter-reader learn-only" data-chapter="ch1"></div>
 
-        <!-- Interactive Token Arc Widget -->
-        <div class="interactive-panel" id="m1-attention-demo">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="sparkles" aria-hidden="true"></i>
-              Interactive Pronoun Resolution Demo
-            </span>
-            <div class="toolbar-actions">
-              <button type="button" id="m1-show-btn" class="btn btn-primary btn-sm">
-                <i data-lucide="wand-2" aria-hidden="true"></i>
-                Show me how attention works
-              </button>
-              <button type="button" id="m1-reset-btn" class="btn btn-ghost btn-sm">Reset</button>
+        <!-- Playground Mode: Interactive Pronoun & Sentence Exploration -->
+        <div class="playground-only" data-playground-for="ch1">
+          <div class="mode-bridge-bar">
+            <span>Experimenting with context weighting — want the full reading on contextual dependency &amp; coreference?</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="module-1">Understand why this result changed</button>
+          </div>
+
+          <div class="question-callout">
+            <h3>Why does a Transformer need attention?</h3>
+            <p>Words change meaning depending on their neighbors. Read this sentence carefully:</p>
+            <blockquote class="sample-sentence-quote">“The cat sat on the mat because <strong>it</strong> was tired.”</blockquote>
+            <p class="prompt-question"><strong>Ask yourself:</strong> What does the word <strong>“it”</strong> refer to? Click any token below — start with <strong>“it”</strong>!</p>
+          </div>
+
+          <div class="interactive-panel" id="m1-attention-demo">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="sparkles" aria-hidden="true"></i> Interactive Pronoun Resolution Demo</span>
+              <div class="toolbar-actions">
+                <button type="button" id="m1-show-btn" class="btn btn-primary btn-sm"><i data-lucide="wand-2" aria-hidden="true"></i> Show me how attention works</button>
+                <button type="button" id="m1-reset-btn" class="btn btn-ghost btn-sm">Reset</button>
+              </div>
+            </div>
+
+            <div class="arc-stage">
+              <svg id="m1-arc-svg" class="arc-svg" viewBox="0 0 900 165" role="img" aria-label="Animated attention connection arcs between tokens">
+                <title>Attention arc connections for the selected token</title>
+              </svg>
+              <div class="token-row" id="m1-token-row" role="group" aria-label="Sentence tokens"></div>
+            </div>
+
+            <div class="m1-readout" id="m1-readout" aria-live="polite">
+              Click <strong>[it]</strong> (or any word) above, or press <strong>“Show me how attention works”</strong> to trace how context flows.
+            </div>
+
+            <div class="disclaimer-banner">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <div>
+                <strong>Important nuance:</strong> Attention is <em>not</em> human understanding. In a Transformer, attention is a purely mathematical mechanism that computes weighted combinations of numbers from other tokens. Those relevance values shown above are illustrative educational weights.
+              </div>
             </div>
           </div>
 
-          <div class="arc-stage">
-            <svg id="m1-arc-svg" class="arc-svg" viewBox="0 0 900 165" role="img" aria-label="Animated attention connection arcs between tokens">
-              <title>Attention arc connections for the selected token</title>
-            </svg>
-            <div class="token-row" id="m1-token-row" role="group" aria-label="Sentence tokens"></div>
+          <!-- New Ch 1 Sentence Contrast & Custom Explorer -->
+          <div class="interactive-panel" id="ch1-sentence-explorer"></div>
+
+          <div class="two-col-cards">
+            <article class="info-card">
+              <h4><i data-lucide="lightbulb" aria-hidden="true"></i> Plain-English Definition</h4>
+              <p><strong>“Attention allows each token to look at other tokens and decide how much information to collect from them.”</strong></p>
+              <p>Instead of processing each word in isolation, every token builds an updated representation by blending signals from the most relevant context tokens.</p>
+            </article>
+            <article class="info-card">
+              <h4><i data-lucide="users" aria-hidden="true"></i> Classroom Discussion Analogy</h4>
+              <p>Imagine attending a classroom discussion. When answering a question, you listen to everyone, but you pay <strong>more attention</strong> to the two classmates who actually talked about the topic, and very little to side chatter. A Transformer performs a mathematical version of selecting relevant contextual information.</p>
+            </article>
           </div>
 
-          <div class="m1-readout" id="m1-readout" aria-live="polite">
-            Click <strong>[it]</strong> (or any word) above, or press <strong>“Show me how attention works”</strong> to trace how context flows.
-          </div>
-
-          <div class="disclaimer-banner">
-            <i data-lucide="info" aria-hidden="true"></i>
-            <div>
-              <strong>Important nuance:</strong> Attention is <em>not</em> human understanding. In a Transformer, attention is a purely mathematical mechanism that computes weighted combinations of numbers from other tokens. Those relevance values shown above are illustrative educational weights.
+          <div class="three-level-box" data-levels="m1">
+            <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 1">
+              <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
+              <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
+              <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
             </div>
-          </div>
-        </div>
-
-        <div class="two-col-cards">
-          <article class="info-card">
-            <h4><i data-lucide="lightbulb" aria-hidden="true"></i> Plain-English Definition</h4>
-            <p>
-              <strong>“Attention allows each token to look at other tokens and decide how much information to collect from them.”</strong>
-            </p>
-            <p>
-              Instead of processing each word in isolation, every token builds an updated representation by blending signals from the most relevant context tokens.
-            </p>
-          </article>
-          <article class="info-card">
-            <h4><i data-lucide="users" aria-hidden="true"></i> Classroom Discussion Analogy</h4>
-            <p>
-              Imagine attending a classroom discussion. When answering a question, you listen to everyone, but you pay <strong>more attention</strong> to the two classmates who actually talked about the topic, and very little to side chatter. A Transformer performs a mathematical version of selecting relevant contextual information.
-            </p>
-          </article>
-        </div>
-
-        <!-- 3-Level Explainer -->
-        <div class="three-level-box" data-levels="m1">
-          <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 1">
-            <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
-          </div>
-          <div class="level-pane active" data-pane="beginner">
-            Each word sends out a signal asking “Who relates to me?” and gathers a weighted blend of information from all words in the sentence — giving “it” a strong blend of “cat” and “tired”.
-          </div>
-          <div class="level-pane" data-pane="math">
-            For token $i$, attention computes weights $\alpha_{ij} \in [0,1]$ with $\sum_j \alpha_{ij} = 1$, and forms an updated vector $\text{out}_i = \sum_j \alpha_{ij} v_j$.
-          </div>
-          <div class="level-pane" data-pane="code">
-<pre><code>// Weighted blend of context vectors for token i
-const output = weights.reduce((acc, w, j) =>
+            <div class="level-pane active" data-pane="beginner">Each word sends out a signal asking “Who relates to me?” and gathers a weighted blend of information from all words in the sentence — giving “it” a strong blend of “cat” and “tired”.</div>
+            <div class="level-pane" data-pane="math">For token $i$, attention computes weights $\alpha_{ij} \in [0,1]$ with $\sum_j \alpha_{ij} = 1$, and forms an updated vector $\text{out}_i = \sum_j \alpha_{ij} v_j$.</div>
+            <div class="level-pane" data-pane="code"><pre><code>const output = weights.reduce((acc, w, j) =>
   acc.map((val, d) => val + w * values[j][d]),
   new Array(dim).fill(0)
-);</code></pre>
+);</code></pre></div>
           </div>
         </div>
 
-        <!-- Knowledge Check -->
         <div class="quiz-block" data-quiz-module="module-1"></div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- MODULE 2: WHAT ARE TOKENS? -->
+      <!-- CHAPTER 2 / MODULE 2: FROM WORDS TO EMBEDDINGS -->
       <!-- ========================================================= -->
       <section id="module-2" class="lesson-section" data-module="module-2">
         <div class="section-header">
           <div>
-            <span class="module-tag">Module 2 · Numerical Representation</span>
-            <h2>What Are Tokens &amp; Embeddings?</h2>
+            <span class="module-tag">Chapter 2 · Input Representation</span>
+            <h2>From Words to Embeddings</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="module-2">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <p class="section-intro">
-          Computers cannot do arithmetic on raw English letters. Transformers first break text into chunks called <strong>tokens</strong>, map each token to an integer <strong>Token ID</strong>, and then look up a list of numbers called an <strong>embedding vector</strong>.
-        </p>
+        <div class="chapter-reader learn-only" data-chapter="ch2"></div>
 
-        <!-- Pipeline Diagram -->
-        <div class="pipeline-flow" aria-label="Text to vector pipeline">
-          <div class="pf-node">
-            <span class="pf-step">1</span>
-            <strong>Sentence</strong>
-            <small>“The cat sat”</small>
+        <div class="playground-only" data-playground-for="ch2">
+          <div class="mode-bridge-bar">
+            <span>Inspecting how raw text turns into matrix $X \in \mathbb{R}^{n \times d_{\text{model}}}$</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="module-2">Understand why embeddings work this way</button>
           </div>
-          <span class="pf-arrow" aria-hidden="true">→</span>
-          <div class="pf-node">
-            <span class="pf-step">2</span>
-            <strong>Tokenization</strong>
-            <small>["The", "cat", "sat"]</small>
-          </div>
-          <span class="pf-arrow" aria-hidden="true">→</span>
-          <div class="pf-node">
-            <span class="pf-step">3</span>
-            <strong>Token IDs</strong>
-            <small>[101, 205, 310]</small>
-          </div>
-          <span class="pf-arrow" aria-hidden="true">→</span>
-          <div class="pf-node pf-highlight">
-            <span class="pf-step">4</span>
-            <strong>Embeddings</strong>
-            <small>Vectors of numbers</small>
-          </div>
-        </div>
 
-        <details class="math-primer">
-          <summary>New to vectors? Click to unpack “What is a vector?” in 20 seconds</summary>
-          <div class="primer-body">
-            A <strong>vector</strong> is simply an ordered list of numbers — like <code>[0.7, 0.3, 0.9, 0.2]</code>. Think of it as coordinates on a map, except instead of just 2 directions (North/East), an embedding vector has many dimensions encoding features the model uses (for instance, living-thing-ness, action-ness, grammar role). Real LLMs use hundreds or thousands of dimensions; we use <strong>4 dimensions</strong> so you can see every single number!
+          <div class="pipeline-flow" aria-label="Text to vector pipeline">
+            <div class="pf-node"><span class="pf-step">1</span><strong>Raw Text</strong><small>“The cat sat”</small></div>
+            <span class="pf-arrow" aria-hidden="true">→</span>
+            <div class="pf-node"><span class="pf-step">2</span><strong>Tokenizer</strong><small>["The", "cat", "sat"]</small></div>
+            <span class="pf-arrow" aria-hidden="true">→</span>
+            <div class="pf-node"><span class="pf-step">3</span><strong>Token IDs</strong><small>[101, 205, 310]</small></div>
+            <span class="pf-arrow" aria-hidden="true">→</span>
+            <div class="pf-node pf-highlight"><span class="pf-step">4</span><strong>Embeddings + Pos</strong><small>X ∈ ℝ^(n × d_model)</small></div>
           </div>
-        </details>
 
-        <!-- Interactive Tokenization Playground -->
-        <div class="interactive-panel">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="binary" aria-hidden="true"></i>
-              Interactive Tokenization &amp; Embedding Inspector
-            </span>
-            <div class="toolbar-actions">
-              <button type="button" class="btn btn-ghost btn-sm m2-preset" data-text="The cat sat">Preset: “The cat sat”</button>
-              <button type="button" class="btn btn-ghost btn-sm m2-preset" data-text="Transformers pay attention fast">Preset: 4 tokens</button>
+          <div class="interactive-panel">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="binary" aria-hidden="true"></i> Interactive Tokenization &amp; Embedding Inspector</span>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-ghost btn-sm m2-preset" data-text="The cat sat">Preset: “The cat sat”</button>
+                <button type="button" class="btn btn-ghost btn-sm m2-preset" data-text="Transformers pay attention fast">Preset: 4 tokens</button>
+              </div>
+            </div>
+
+            <div class="input-row">
+              <label for="m2-sentence-input" class="field-label">Enter a short sentence to tokenize:</label>
+              <div class="input-with-btn">
+                <input id="m2-sentence-input" type="text" value="The cat sat" maxlength="80" autocomplete="off" aria-describedby="m2-input-hint">
+                <button type="button" id="m2-tokenize-btn" class="btn btn-primary btn-sm">Tokenize</button>
+              </div>
+              <span id="m2-input-hint" class="field-hint">Tip: Click any token card below to inspect its embedding vector, or use the Embedding Explorer below to add/remove tokens and resize $d_{\text{model}}$.</span>
+            </div>
+
+            <div class="m2-cards-grid" id="m2-token-cards" role="list" aria-label="Token cards"></div>
+            <div class="m2-vector-inspector" id="m2-vector-inspector" aria-live="polite"></div>
+
+            <!-- Extended Ch 2 Embedding Matrix Explorer -->
+            <div id="ch2-embedding-explorer" style="margin-top:16px;"></div>
+
+            <div class="disclaimer-banner">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <div>
+                <strong>Illustrative example:</strong> Token IDs (<code>101</code>, <code>205</code>, <code>310</code>) and simplified embedding vectors are educational demonstrations, not pretrained model weights.
+              </div>
             </div>
           </div>
 
-          <div class="input-row">
-            <label for="m2-sentence-input" class="field-label">Enter a short sentence to tokenize:</label>
-            <div class="input-with-btn">
-              <input id="m2-sentence-input" type="text" value="The cat sat" maxlength="80" autocomplete="off" aria-describedby="m2-input-hint">
-              <button type="button" id="m2-tokenize-btn" class="btn btn-primary btn-sm">Tokenize</button>
+          <div class="three-level-box" data-levels="m2">
+            <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 2">
+              <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
+              <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
+              <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
             </div>
-            <span id="m2-input-hint" class="field-hint">Tip: Try typing your own 2–7 word phrase, then click any token card below to inspect its 4D embedding vector.</span>
-          </div>
-
-          <div class="m2-cards-grid" id="m2-token-cards" role="list" aria-label="Token cards"></div>
-
-          <div class="m2-vector-inspector" id="m2-vector-inspector" aria-live="polite"></div>
-
-          <div class="disclaimer-banner">
-            <i data-lucide="info" aria-hidden="true"></i>
-            <div>
-              <strong>Illustrative example:</strong> Token IDs (like <code>101</code>, <code>205</code>, <code>310</code>) and 4-number vectors (like <code>The = [0.2, 0.5, 0.1, 0.8]</code>) are simplified educational examples, not actual pretrained tokenizer IDs or real LLM embeddings.
-            </div>
-          </div>
-        </div>
-
-        <div class="three-level-box" data-levels="m2">
-          <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 2">
-            <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
-          </div>
-          <div class="level-pane active" data-pane="beginner">
-            Each word becomes a row of numbers. Stacking $n$ token vectors of length $d_{\text{model}}$ gives us an input table (matrix) $X$ ready for math.
-          </div>
-          <div class="level-pane" data-pane="math">
-            A sequence of $n$ tokens maps to an embedding matrix $X \in \mathbb{R}^{n \times d_{\text{model}}}$. For 3 tokens and 4 dimensions, $X$ has shape $(3 \times 4)$.
-          </div>
-          <div class="level-pane" data-pane="code">
-<pre><code>// Split text into tokens and assign illustrative 4D embeddings
-const tokens = sentence.trim().split(/\s+/);
-const X = tokens.map(tok => lookupOrHashEmbedding(tok)); // shape: [n, 4]</code></pre>
+            <div class="level-pane active" data-pane="beginner">Each token becomes a row of numbers. Stacking $n$ token vectors of length $d_{\text{model}}$ gives us an input matrix $X$ ready for math.</div>
+            <div class="level-pane" data-pane="math">A sequence of $n$ tokens maps to $X \in \mathbb{R}^{n \times d_{\text{model}}}$.</div>
+            <div class="level-pane" data-pane="code"><pre><code>const tokens = sentence.trim().split(/\s+/);
+const X = tokens.map(tok => lookupOrHashEmbedding(tok));</code></pre></div>
           </div>
         </div>
 
@@ -505,329 +414,193 @@ const X = tokens.map(tok => lookupOrHashEmbedding(tok)); // shape: [n, 4]</code>
       </section>
 
       <!-- ========================================================= -->
-      <!-- MODULE 3: QUERY, KEY, VALUE -->
+      <!-- CHAPTER 3 / MODULE 3: QUERY, KEY, VALUE IN DEPTH -->
       <!-- ========================================================= -->
       <section id="module-3" class="lesson-section" data-module="module-3">
         <div class="section-header">
           <div>
-            <span class="module-tag">Module 3 · Core Intuition &amp; Projections</span>
-            <h2>Understanding Query, Key, and Value</h2>
+            <span class="module-tag">Chapter 3 · Linear Projections</span>
+            <h2>Query, Key, and Value in Depth</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="module-3">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <p class="section-intro">
-          Why don’t tokens just compare their raw embeddings directly? Because a token plays <strong>three different roles</strong> at once! A Transformer creates three specialized vectors from each embedding: <strong class="c-q">Query (Q)</strong>, <strong class="c-k">Key (K)</strong>, and <strong class="c-v">Value (V)</strong>.
-        </p>
+        <div class="chapter-reader learn-only" data-chapter="ch3"></div>
 
-        <!-- Interactive Library Analogy -->
-        <div class="interactive-panel">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="library" aria-hidden="true"></i>
-              The Library Analogy — Click Q, K, or V to Inspect
-            </span>
+        <div class="playground-only" data-playground-for="ch3">
+          <div class="mode-bridge-bar">
+            <span>Inspecting how $X$ projects into $Q$, $K$, and $V$ subspaces</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="module-3">Understand why 3 projections are needed</button>
           </div>
 
-          <div class="qkv-selector-grid" role="tablist" aria-label="Select Query, Key, or Value">
-            <button type="button" role="tab" aria-selected="true" class="qkv-role-card qkv-card-q active" data-qkv="Q">
-              <span class="qkv-badge badge-q">Q</span>
-              <strong>Query</strong>
-              <span class="qkv-question">“What information am I looking for?”</span>
-              <span class="qkv-analogy-tag">Library: Your Search Request</span>
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="qkv-role-card qkv-card-k" data-qkv="K">
-              <span class="qkv-badge badge-k">K</span>
-              <strong>Key</strong>
-              <span class="qkv-question">“What information do I contain?”</span>
-              <span class="qkv-analogy-tag">Library: Book Labels / Spine Tags</span>
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="qkv-role-card qkv-card-v" data-qkv="V">
-              <span class="qkv-badge badge-v">V</span>
-              <strong>Value</strong>
-              <span class="qkv-question">“What information should I contribute?”</span>
-              <span class="qkv-analogy-tag">Library: Actual Book Contents</span>
-            </button>
-          </div>
+          <div class="interactive-panel">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="library" aria-hidden="true"></i> The Library Analogy — Click Q, K, or V to Inspect</span>
+            </div>
 
-          <div class="qkv-detail-panel" id="m3-qkv-detail" aria-live="polite"></div>
-        </div>
-
-        <!-- Projection Equations -->
-        <div class="equation-card">
-          <h3>How Q, K, and V Are Created: Linear Projections</h3>
-          <div class="projection-eqs">
-            <div class="proj-eq eq-q">$$ {\color{#3B82F6}Q} = X {\color{#3B82F6}W_Q} $$</div>
-            <div class="proj-eq eq-k">$$ {\color{#A78BFA}K} = X {\color{#A78BFA}W_K} $$</div>
-            <div class="proj-eq eq-v">$$ {\color{#FB923C}V} = X {\color{#FB923C}W_V} $$</div>
-          </div>
-          <ul class="symbol-glossary">
-            <li><code>X</code> <strong>(3 × 4):</strong> Input embedding matrix (3 tokens, 4 features each).</li>
-            <li><code class="c-q">W_Q</code> <strong>(4 × 3):</strong> Trainable Query weight matrix — learned during training to extract “what to look for”.</li>
-            <li><code class="c-k">W_K</code> <strong>(4 × 3):</strong> Trainable Key weight matrix — learned during training to advertise “what I match”.</li>
-            <li><code class="c-v">W_V</code> <strong>(4 × 3):</strong> Trainable Value weight matrix — learned during training to package “what content to pass along”.</li>
-          </ul>
-        </div>
-
-        <details class="math-primer">
-          <summary>New to matrix multiplication? Click to unpack “Row × Column” before trying the explorer</summary>
-          <div class="primer-body">
-            A <strong>matrix</strong> is a grid of numbers arranged in rows and columns. To multiply matrix <code>X</code> (3×4) by <code>W_Q</code> (4×3), take <strong>row i</strong> of <code>X</code> and <strong>column j</strong> of <code>W_Q</code>, multiply matching pairs, and add them up. That single sum becomes cell <code>(i, j)</code> in the result <code>Q</code> (3×3)! Notice why inner dimensions must match: <code>(3 × <strong>4</strong>) · (<strong>4</strong> × 3) → (3 × 3)</code>.
-          </div>
-        </details>
-
-        <!-- Interactive Matrix Multiplication Explorer -->
-        <div class="interactive-panel" id="m3-matrix-explorer">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="grid-3x3" aria-hidden="true"></i>
-              Interactive Projection Explorer (Click Any Cell in Result)
-            </span>
-            <div class="toolbar-actions">
-              <div class="segmented" role="group" aria-label="Choose projection matrix">
-                <button type="button" class="seg-btn active" data-proj="Q">Inspect Q</button>
-                <button type="button" class="seg-btn" data-proj="K">Inspect K</button>
-                <button type="button" class="seg-btn" data-proj="V">Inspect V</button>
-              </div>
-              <button type="button" id="m3-animate-btn" class="btn btn-secondary btn-sm">
-                <i data-lucide="play" aria-hidden="true"></i> Animate Cell
+            <div class="qkv-selector-grid" role="tablist" aria-label="Select Query, Key, or Value">
+              <button type="button" role="tab" aria-selected="true" class="qkv-role-card qkv-card-q active" data-qkv="Q">
+                <span class="qkv-badge badge-q">Q</span><strong>Query</strong>
+                <span class="qkv-question">“What information am I looking for?”</span>
+                <span class="qkv-analogy-tag">Library: Your Search Request</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="qkv-role-card qkv-card-k" data-qkv="K">
+                <span class="qkv-badge badge-k">K</span><strong>Key</strong>
+                <span class="qkv-question">“What information do I contain?”</span>
+                <span class="qkv-analogy-tag">Library: Book Labels / Spine Tags</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="qkv-role-card qkv-card-v" data-qkv="V">
+                <span class="qkv-badge badge-v">V</span><strong>Value</strong>
+                <span class="qkv-question">“What information should I contribute?”</span>
+                <span class="qkv-analogy-tag">Library: Actual Book Contents</span>
               </button>
             </div>
+
+            <div class="qkv-detail-panel" id="m3-qkv-detail" aria-live="polite"></div>
           </div>
 
-          <div class="matrix-equation-stage" id="m3-matrix-stage"></div>
-          <div class="cell-math-breakdown" id="m3-cell-breakdown" aria-live="polite"></div>
-        </div>
+          <div class="interactive-panel" id="m3-matrix-explorer">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="grid-3x3" aria-hidden="true"></i> Interactive Projection Explorer (Click Any Cell in Result)</span>
+              <div class="toolbar-actions">
+                <div class="segmented" role="group" aria-label="Choose projection matrix">
+                  <button type="button" class="seg-btn active" data-proj="Q">Inspect Q</button>
+                  <button type="button" class="seg-btn" data-proj="K">Inspect K</button>
+                  <button type="button" class="seg-btn" data-proj="V">Inspect V</button>
+                </div>
+                <button type="button" id="m3-animate-btn" class="btn btn-secondary btn-sm"><i data-lucide="play" aria-hidden="true"></i> Animate Cell</button>
+              </div>
+            </div>
 
-        <div class="three-level-box" data-levels="m3">
-          <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 3">
-            <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
+            <div class="matrix-equation-stage" id="m3-matrix-stage"></div>
+            <div class="cell-math-breakdown" id="m3-cell-breakdown" aria-live="polite"></div>
           </div>
-          <div class="level-pane active" data-pane="beginner">
-            Each token makes three specialized copies of itself using learned lenses ($W_Q, W_K, W_V$): a question (Query), a name tag (Key), and a message payload (Value).
-          </div>
-          <div class="level-pane" data-pane="math">
-            $(Q)_{ij} = \sum_{m=1}^{d_{\text{model}}} X_{im} (W_Q)_{mj}$. Shapes: $(n \times d_{\text{model}}) \cdot (d_{\text{model}} \times d_k) \to (n \times d_k)$.
-          </div>
-          <div class="level-pane" data-pane="code">
-<pre><code>// matrixMultiply(X, W_Q) -> Q
-const Q = matrixMultiply(X, W_Q);
-const K = matrixMultiply(X, W_K);
-const V = matrixMultiply(X, W_V);</code></pre>
-          </div>
+
+          <!-- Extended Ch 3 Projection Laboratory -->
+          <div class="interactive-panel" id="ch3-projection-lab"></div>
         </div>
 
         <div class="quiz-block" data-quiz-module="module-3"></div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- MODULE 4: STEP 1 — CALCULATE ATTENTION SCORES -->
+      <!-- CHAPTER 4 / MODULE 4 & 5: DOT-PRODUCT ATTENTION & SCALING -->
       <!-- ========================================================= -->
       <section id="module-4" class="lesson-section" data-module="module-4">
         <div class="section-header">
           <div>
-            <span class="module-tag">Module 4 · Step 1 of 4</span>
-            <h2>Step 1 — Calculate Attention Scores</h2>
+            <span class="module-tag">Chapter 4 · Step 1 &amp; Step 2</span>
+            <h2>Dot-Product Attention and Score Calculation</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="module-4">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <div class="equation-card">
-          <div class="formula-math math-block">
-            $$S = \frac{{\color{#3B82F6}Q}{\color{#A78BFA}K}^T}{\sqrt{d_k}}$$
-          </div>
-          <ol class="symbol-ordered">
-            <li><strong class="c-q">Q</strong>: Query matrix $(n \times d_k)$ — every row is a token’s Query vector.</li>
-            <li><strong class="c-k">Kᵀ</strong>: <strong>Transpose</strong> of Key matrix $(d_k \times n)$ — flips rows into columns so every Query can dot-product with every Key.</li>
-            <li><strong class="c-q">Q</strong><strong class="c-k">Kᵀ</strong>: Raw dot-product similarity score matrix $(n \times n)$.</li>
-            <li><strong>d<sub>k</sub></strong>: Dimension (length) of each Key vector (here $d_k = 3$).</li>
-            <li><strong>√d<sub>k</sub></strong>: Scaling factor ($\sqrt{3} \approx 1.732$) that keeps scores well-behaved.</li>
-          </ol>
-        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch4"></div>
 
-        <details class="math-primer">
-          <summary>New to dot products &amp; transpose? Click for a visual 30-second walkthrough</summary>
-          <div class="primer-body">
-            <p><strong>What is a Dot Product?</strong> Multiply matching elements of two equal-length vectors and sum them! Example: for <span class="c-q">Q = [1, 0, 2]</span> and <span class="c-k">K = [1, 2, 0]</span>:</p>
-            <div class="inline-calc-box">
-              <code>(1 × 1) + (0 × 2) + (2 × 0) = 1 + 0 + 0 = <strong>1</strong></code>
+        <div class="playground-only" data-playground-for="ch4">
+          <div class="mode-bridge-bar">
+            <span>Adjusting $Q$ and $K$ vectors changes dot products $QK^T$ and scaled scores $S$</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="module-4">Understand why this result changed</button>
+          </div>
+
+          <div class="interactive-panel" id="m4-score-calc">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="crosshair" aria-hidden="true"></i> Interactive Dot Product &amp; Score Calculator</span>
+              <button type="button" id="m4-animate-dot-btn" class="btn btn-primary btn-sm"><i data-lucide="sparkles" aria-hidden="true"></i> Animate Calculation</button>
             </div>
-            <p>When two vectors point in similar directions (have large positive numbers in the same positions), their dot product is large! When they don’t align, it’s small or negative.</p>
-            <p><strong>What is Transpose (Kᵀ)?</strong> Flipping a matrix across its diagonal so row 1 becomes column 1, row 2 becomes column 2, etc. A <code>(3 × 3)</code> matrix stays <code>(3 × 3)</code>, or a <code>(3 × 4)</code> matrix becomes <code>(4 × 3)</code>.</p>
-          </div>
-        </details>
 
-        <!-- Interactive Score Calculator -->
-        <div class="interactive-panel" id="m4-score-calc">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="crosshair" aria-hidden="true"></i>
-              Interactive Dot Product &amp; Score Calculator
-            </span>
-            <button type="button" id="m4-animate-dot-btn" class="btn btn-primary btn-sm">
-              <i data-lucide="sparkles" aria-hidden="true"></i> Animate Calculation
-            </button>
-          </div>
-
-          <div class="m4-controls-grid">
-            <div class="control-box">
-              <label for="m4-query-select" class="c-q"><strong>Select Query Token (Row):</strong></label>
-              <select id="m4-query-select" class="select-input">
-                <option value="0">Token 1: The — Q = [1, 0, 2]</option>
-                <option value="1" selected>Token 2: cat — Q = [0, 1, 1]</option>
-                <option value="2">Token 3: sat — Q = [1, 1, 0]</option>
-              </select>
+            <div class="m4-controls-grid">
+              <div class="control-box">
+                <label for="m4-query-select" class="c-q"><strong>Select Query Token (Row):</strong></label>
+                <select id="m4-query-select" class="select-input">
+                  <option value="0">Token 1: The — Q = [1, 0, 2]</option>
+                  <option value="1" selected>Token 2: cat — Q = [0, 1, 1]</option>
+                  <option value="2">Token 3: sat — Q = [1, 1, 0]</option>
+                </select>
+              </div>
+              <div class="control-box">
+                <label for="m4-key-select" class="c-k"><strong>Select Key Token (Column):</strong></label>
+                <select id="m4-key-select" class="select-input">
+                  <option value="0">Token 1: The — K = [1, 0, 2]</option>
+                  <option value="1" selected>Token 2: cat — K = [0, 1, 1]</option>
+                  <option value="2">Token 3: sat — K = [1, 1, 0]</option>
+                </select>
+              </div>
             </div>
-            <div class="control-box">
-              <label for="m4-key-select" class="c-k"><strong>Select Key Token (Column):</strong></label>
-              <select id="m4-key-select" class="select-input">
-                <option value="0">Token 1: The — K = [1, 0, 2]</option>
-                <option value="1" selected>Token 2: cat — K = [0, 1, 1]</option>
-                <option value="2">Token 3: sat — K = [1, 1, 0]</option>
-              </select>
+
+            <div class="m4-vector-sliders" id="m4-vector-sliders"></div>
+            <div class="dot-product-visual" id="m4-dot-visual" aria-live="polite"></div>
+
+            <div class="m4-matrices-row">
+              <div class="matrix-card">
+                <h4>Raw Dot Products (<span class="c-q">Q</span><span class="c-k">Kᵀ</span>)</h4>
+                <div id="m4-raw-matrix"></div>
+              </div>
+              <div class="matrix-card">
+                <h4>Scaled Scores (S = <span class="c-q">Q</span><span class="c-k">Kᵀ</span> / √3)</h4>
+                <div id="m4-scaled-matrix"></div>
+              </div>
             </div>
           </div>
 
-          <!-- Editable Q & K vectors for experimentation -->
-          <div class="m4-vector-sliders" id="m4-vector-sliders"></div>
-
-          <!-- Animated element-by-element breakdown -->
-          <div class="dot-product-visual" id="m4-dot-visual" aria-live="polite"></div>
-
-          <!-- Resulting QK^T and Scaled Score Matrix Heatmap -->
-          <div class="m4-matrices-row">
-            <div class="matrix-card">
-              <h4>Raw Dot Products (<span class="c-q">Q</span><span class="c-k">Kᵀ</span>)</h4>
-              <div id="m4-raw-matrix"></div>
-            </div>
-            <div class="matrix-card">
-              <h4>Scaled Scores (S = <span class="c-q">Q</span><span class="c-k">Kᵀ</span> / √3)</h4>
-              <div id="m4-scaled-matrix"></div>
-            </div>
-          </div>
-
-          <div class="disclaimer-banner">
-            <i data-lucide="alert-circle" aria-hidden="true"></i>
-            <div>
-              <strong>Keep in mind:</strong> “A larger score means that the Query and Key are more strongly aligned. It does not automatically mean that the relationship is semantically correct.”
-            </div>
-          </div>
-        </div>
-
-        <div class="three-level-box" data-levels="m4">
-          <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 4">
-            <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
-          </div>
-          <div class="level-pane active" data-pane="beginner">
-            We test every Query against every Key by multiplying matching pairs and adding them up. High overlap = high raw compatibility score.
-          </div>
-          <div class="level-pane" data-pane="math">
-            $S_{ij} = \frac{q_i \cdot k_j}{\sqrt{d_k}} = \frac{1}{\sqrt{d_k}} \sum_{m=1}^{d_k} Q_{im} K_{jm}$
-          </div>
-          <div class="level-pane" data-pane="code">
-<pre><code>const K_T = transposeMatrix(K);
-const rawScores = matrixMultiply(Q, K_T);
-const scaledScores = scaleScores(rawScores, dk);</code></pre>
-          </div>
+          <!-- Extended Ch 4: 2D Vector Alignment & Cosine vs Dot Product Explorer -->
+          <div class="interactive-panel" id="ch4-2d-alignment"></div>
         </div>
 
         <div class="quiz-block" data-quiz-module="module-4"></div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- MODULE 5: STEP 2 — WHY DIVIDE BY SQRT(d_k)? -->
-      <!-- ========================================================= -->
+      <!-- MODULE 5: SCALING BY SQRT(d_k) LAB -->
       <section id="module-5" class="lesson-section" data-module="module-5">
         <div class="section-header">
           <div>
-            <span class="module-tag">Module 5 · Step 2 of 4</span>
-            <h2>Step 2 — Why Divide by √d<sub>k</sub>?</h2>
+            <span class="module-tag">Chapter 4 Lab · Variance &amp; Scaling</span>
+            <h2>Scaling Stability Lab — Why Divide by √d<sub>k</sub>?</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="module-5">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <p class="section-intro">
-          Why don’t we pass raw dot products directly into softmax? Because as vectors get longer (larger $d_k$), dot products add up more terms — so their typical spread (variance) grows proportionally to $d_k$!
-        </p>
-
-        <div class="interactive-panel" id="m5-scaling-lab">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
-              Scaling Stability Simulator ($d_k = 1 \text{ to } 64$)
-            </span>
-            <button type="button" id="m5-sweep-btn" class="btn btn-secondary btn-sm">
-              <i data-lucide="play" aria-hidden="true"></i> Replay d<sub>k</sub> Sweep
-            </button>
+        <div class="playground-only" data-playground-for="ch4-scale">
+          <div class="mode-bridge-bar">
+            <span>Watch how larger $d_k$ changes the scaled distribution compared to unscaled scores</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="module-4">Read the variance derivation in Chapter 4</button>
           </div>
 
-          <div class="slider-control-row">
-            <label for="m5-dk-slider">
-              Key Dimension <strong>d<sub>k</sub></strong>: <span id="m5-dk-val" class="mono-badge">9</span>
-            </label>
-            <input id="m5-dk-slider" type="range" min="1" max="64" value="9" step="1">
-            <div class="scaling-metrics">
-              <span>Scaling factor √d<sub>k</sub> = <strong id="m5-sqrt-val">3.00</strong></span>
-              <span>Unscaled std. dev. ≈ <strong id="m5-std-val">3.00×</strong></span>
+          <div class="interactive-panel" id="m5-scaling-lab">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="sliders-horizontal" aria-hidden="true"></i> Scaling Stability Simulator ($d_k = 1 \text{ to } 64$)</span>
+              <button type="button" id="m5-sweep-btn" class="btn btn-secondary btn-sm"><i data-lucide="play" aria-hidden="true"></i> Replay d<sub>k</sub> Sweep</button>
             </div>
-          </div>
 
-          <p class="sub-caption">
-            Comparing raw scores <code>[2, 8, 4]</code> directly vs. scaled scores <code>[2/√d<sub>k</sub>, 8/√d<sub>k</sub>, 4/√d<sub>k</sub>]</code>:
-          </p>
-
-          <div class="m5-compare-grid">
-            <div class="compare-card compare-warn">
-              <div class="compare-head">
-                <h4>Without Scaling</h4>
-                <code id="m5-unscaled-input">softmax([2, 8, 4])</code>
+            <div class="slider-control-row">
+              <label for="m5-dk-slider">Key Dimension <strong>d<sub>k</sub></strong>: <span id="m5-dk-val" class="mono-badge">9</span></label>
+              <input id="m5-dk-slider" type="range" min="1" max="64" value="9" step="1">
+              <div class="scaling-metrics">
+                <span>Scaling factor √d<sub>k</sub> = <strong id="m5-sqrt-val">3.00</strong></span>
+                <span>Unscaled std. dev. ≈ <strong id="m5-std-val">3.00×</strong></span>
               </div>
-              <div class="bars-container" id="m5-unscaled-bars"></div>
-              <p class="gradient-status warn-text" id="m5-unscaled-note"></p>
             </div>
 
-            <div class="compare-card compare-ok">
-              <div class="compare-head">
-                <h4>With 1 / √d<sub>k</sub> Scaling</h4>
-                <code id="m5-scaled-input">softmax([0.67, 2.67, 1.33])</code>
+            <p class="sub-caption">Comparing raw scores <code>[2, 8, 4]</code> directly vs. scaled scores <code>[2/√d<sub>k</sub>, 8/√d<sub>k</sub>, 4/√d<sub>k</sub>]</code>:</p>
+
+            <div class="m5-compare-grid">
+              <div class="compare-card compare-warn">
+                <div class="compare-head"><h4>Without Scaling</h4><code id="m5-unscaled-input">softmax([2, 8, 4])</code></div>
+                <div class="bars-container" id="m5-unscaled-bars"></div>
+                <p class="gradient-status warn-text" id="m5-unscaled-note"></p>
               </div>
-              <div class="bars-container" id="m5-scaled-bars"></div>
-              <p class="gradient-status ok-text" id="m5-scaled-note"></p>
+              <div class="compare-card compare-ok">
+                <div class="compare-head"><h4>With 1 / √d<sub>k</sub> Scaling</h4><code id="m5-scaled-input">softmax([0.67, 2.67, 1.33])</code></div>
+                <div class="bars-container" id="m5-scaled-bars"></div>
+                <p class="gradient-status ok-text" id="m5-scaled-note"></p>
+              </div>
             </div>
-          </div>
-
-          <div class="info-callout">
-            <strong>Why extreme softmax hurts training:</strong> Without scaling, large-magnitude dot products push softmax toward <code>[0.00, 0.999, 0.001]</code>. In that flat saturated region, gradients (learning signals) shrink close to zero — making neural network weights very hard to update!
-          </div>
-        </div>
-
-        <div class="three-level-box" data-levels="m5">
-          <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 5">
-            <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
-          </div>
-          <div class="level-pane active" data-pane="beginner">
-            Dividing by $\sqrt{d_k}$ keeps scores in a comfortable Goldilocks range — not too wild when vectors are long, so the model can still learn smoothly.
-          </div>
-          <div class="level-pane" data-pane="math">
-            If components of $q, k$ have mean $0$ and variance $1$, then $\text{Var}(q \cdot k) = d_k$. Dividing by $\sqrt{d_k}$ restores unit variance: $\text{Var}\!\left(\frac{q \cdot k}{\sqrt{d_k}}\right) = 1$.
-          </div>
-          <div class="level-pane" data-pane="code">
-<pre><code>function scaleScores(scores, dk) {
-  const factor = Math.sqrt(dk);
-  return scores.map(row => row.map(val => val / factor));
-}</code></pre>
           </div>
         </div>
 
@@ -835,173 +608,111 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
       </section>
 
       <!-- ========================================================= -->
-      <!-- MODULE 6: STEP 3 — SOFTMAX AND NORMALIZATION -->
+      <!-- CHAPTER 5 / MODULE 6: SOFTMAX & PROBABILITY DISTRIBUTIONS -->
       <!-- ========================================================= -->
       <section id="module-6" class="lesson-section" data-module="module-6">
         <div class="section-header">
           <div>
-            <span class="module-tag">Module 6 · Step 3 of 4</span>
-            <h2>Step 3 — Softmax and Normalization</h2>
+            <span class="module-tag">Chapter 5 · Step 3 of 4</span>
+            <h2>Softmax and Probability Distributions</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="module-6">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <div class="equation-card">
-          <div class="formula-math math-block">
-            $$\alpha = \text{softmax}(S), \qquad \text{softmax}(x_i) = \frac{e^{x_i}}{\sum_{j} e^{x_j}}$$
-          </div>
-          <div class="softmax-pillars">
-            <div><strong>1. Exponential ($e^x$):</strong> Turns every score (even negatives!) into a strictly positive number and amplifies higher scores.</div>
-            <div><strong>2. Sum ($\sum e^{x_j}$):</strong> Computes the total pool across all tokens in that row.</div>
-            <div><strong>3. Divide:</strong> Every weight lands cleanly between <code>0</code> and <code>1</code>, and the row always sums to <code>1.00</code> (<code>100%</code>).</div>
-          </div>
-        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch5"></div>
 
-        <!-- Interactive Softmax Playground -->
-        <div class="interactive-panel" id="m6-softmax-lab">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="bar-chart-3" aria-hidden="true"></i>
-              Interactive Softmax Playground
-            </span>
-            <div class="toolbar-actions">
-              <button type="button" class="btn btn-ghost btn-sm m6-preset" data-scores="2,4,4">Reset [2, 4, 4]</button>
-              <button type="button" class="btn btn-ghost btn-sm m6-preset" data-scores="2,8,4">Sharp [2, 8, 4]</button>
-              <button type="button" class="btn btn-ghost btn-sm m6-preset" data-scores="1,1,1">Equal [1, 1, 1]</button>
+        <div class="playground-only" data-playground-for="ch5">
+          <div class="mode-bridge-bar">
+            <span>Adjust raw scores or temperature below to test softmax behavior</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="module-6">Understand why this distribution changed</button>
+          </div>
+
+          <div class="interactive-panel" id="m6-softmax-lab">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="bar-chart-3" aria-hidden="true"></i> Interactive Softmax Playground</span>
+              <div class="toolbar-actions">
+                <button type="button" class="btn btn-ghost btn-sm m6-preset" data-scores="2,4,4">Reset [2, 4, 4]</button>
+                <button type="button" class="btn btn-ghost btn-sm m6-preset" data-scores="2,8,4">Sharp [2, 8, 4]</button>
+                <button type="button" class="btn btn-ghost btn-sm m6-preset" data-scores="1,1,1">Uniform [1, 1, 1]</button>
+              </div>
+            </div>
+
+            <div class="m6-sliders-grid" id="m6-sliders"></div>
+
+            <div class="m6-pipeline-table-wrap">
+              <table class="data-table" id="m6-pipeline-table">
+                <caption>Score → Exponential → Normalized Probability Breakdown</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Token</th>
+                    <th scope="col">Raw Score (x<sub>i</sub>)</th>
+                    <th scope="col">Exponential (e<sup>x<sub>i</sub></sup>)</th>
+                    <th scope="col">Weight (α<sub>i</sub>)</th>
+                    <th scope="col">Percentage Bar</th>
+                  </tr>
+                </thead>
+                <tbody id="m6-table-body"></tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Total</th>
+                    <td>—</td>
+                    <td id="m6-sum-exp">0.00</td>
+                    <td id="m6-sum-prob"><strong>1.000</strong></td>
+                    <td><span class="pill pill-green" id="m6-total-badge">100.0% Valid Distribution</span></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="m6-arc-preview">
+              <h4>Live Attention Distribution Preview</h4>
+              <svg id="m6-arc-svg" viewBox="0 0 600 95" role="img" aria-label="Attention weights preview from Query token to 3 tokens"></svg>
             </div>
           </div>
 
-          <div class="m6-sliders-grid" id="m6-sliders"></div>
-
-          <div class="m6-pipeline-table-wrap">
-            <table class="data-table" id="m6-pipeline-table">
-              <caption>Score → Exponential → Normalized Probability Breakdown</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Token</th>
-                  <th scope="col">Raw Score (x<sub>i</sub>)</th>
-                  <th scope="col">Exponential (e<sup>x<sub>i</sub></sup>)</th>
-                  <th scope="col">Weight (α<sub>i</sub>)</th>
-                  <th scope="col">Percentage Bar</th>
-                </tr>
-              </thead>
-              <tbody id="m6-table-body"></tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row">Total</th>
-                  <td>—</td>
-                  <td id="m6-sum-exp">0.00</td>
-                  <td id="m6-sum-prob"><strong>1.000</strong></td>
-                  <td><span class="pill pill-green" id="m6-total-badge">100.0% Valid Distribution</span></td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-
-          <div class="m6-arc-preview">
-            <h4>Live Attention Distribution Preview</h4>
-            <svg id="m6-arc-svg" viewBox="0 0 600 95" role="img" aria-label="Attention weights preview from Query token to 3 tokens"></svg>
-          </div>
-
-          <div class="disclaimer-banner">
-            <i data-lucide="info" aria-hidden="true"></i>
-            <div>
-              <strong>Nuance:</strong> Softmax converts relative numerical scores into normalized weights summing to 1. High attention weight does not guarantee human-like semantic importance or causal explanation.
-            </div>
-          </div>
-        </div>
-
-        <div class="three-level-box" data-levels="m6">
-          <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 6">
-            <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
-          </div>
-          <div class="level-pane active" data-pane="beginner">
-            Softmax turns any list of raw scores into friendly percentages that are all positive and add up to 100%.
-          </div>
-          <div class="level-pane" data-pane="math">
-            Using numerical stabilization ($m = \max_j x_j$): $\text{softmax}(x_i) = \frac{e^{x_i - m}}{\sum_j e^{x_j - m}}$. Subtracting $m$ gives the exact same probabilities without floating-point overflow!
-          </div>
-          <div class="level-pane" data-pane="code">
-<pre><code>function softmax(scores) {
-  const maxScore = Math.max(...scores);
-  const exps = scores.map(s => Math.exp(s - maxScore));
-  const sumExps = exps.reduce((a, b) => a + b, 0);
-  return exps.map(e => e / sumExps);
-}</code></pre>
-          </div>
+          <!-- Extended Ch 5: Temperature & Shannon Entropy Softmax Laboratory -->
+          <div class="interactive-panel" id="ch5-temp-lab"></div>
         </div>
 
         <div class="quiz-block" data-quiz-module="module-6"></div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- MODULE 7: STEP 4 — WEIGHTED SUM OF VALUE VECTORS -->
+      <!-- CHAPTER 6 / MODULE 7: WEIGHTED VALUE AGGREGATION -->
       <!-- ========================================================= -->
       <section id="module-7" class="lesson-section" data-module="module-7">
         <div class="section-header">
           <div>
-            <span class="module-tag">Module 7 · Step 4 of 4</span>
-            <h2>Step 4 — Weighted Sum of Value Vectors</h2>
+            <span class="module-tag">Chapter 6 · Step 4 of 4</span>
+            <h2>Weighted Value Aggregation</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="module-7">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <p class="section-intro">
-          Attention doesn’t just pick a single winning token — it <strong>blends</strong> information from multiple tokens according to their attention weights $\alpha$:
-        </p>
+        <div class="chapter-reader learn-only" data-chapter="ch6"></div>
 
-        <div class="equation-card">
-          <div class="formula-math math-block">
-            $$\text{Output} = \alpha {\color{#FB923C}V} = \alpha_1 {\color{#FB923C}V_1} + \alpha_2 {\color{#FB923C}V_2} + \alpha_3 {\color{#FB923C}V_3}$$
+        <div class="playground-only" data-playground-for="ch6">
+          <div class="mode-bridge-bar">
+            <span>Modify attention weights or Value vectors to watch $O = AV$ recompute live</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="module-7">Understand why weighted sums work</button>
           </div>
-        </div>
 
-        <!-- Interactive Value Mixer -->
-        <div class="interactive-panel" id="m7-value-mixer">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="blend" aria-hidden="true"></i>
-              Interactive Value Mixer
-            </span>
-            <div class="toolbar-actions">
-              <label class="toggle-chip">
-                <input type="checkbox" id="m7-autonorm" checked>
-                <span>Keep weights summing to 1.00</span>
-              </label>
-              <button type="button" id="m7-reset-btn" class="btn btn-ghost btn-sm">Reset Example</button>
+          <div class="interactive-panel" id="m7-value-mixer">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="blend" aria-hidden="true"></i> Interactive Value Mixer</span>
+              <div class="toolbar-actions">
+                <button type="button" id="m7-chapter-preset-btn" class="btn btn-ghost btn-sm">Load Ch.6 Example [0.2, 0.5, 0.3]</button>
+                <label class="toggle-chip"><input type="checkbox" id="m7-autonorm" checked><span>Keep weights summing to 1.00</span></label>
+                <button type="button" id="m7-reset-btn" class="btn btn-ghost btn-sm">Reset [0.14, 0.43, 0.43]</button>
+              </div>
             </div>
-          </div>
 
-          <div class="m7-mixer-grid" id="m7-mixer-controls"></div>
-
-          <div class="m7-math-breakdown" id="m7-math-breakdown" aria-live="polite"></div>
-        </div>
-
-        <div class="three-level-box" data-levels="m7">
-          <div class="level-tabs" role="tablist" aria-label="Explanation depth for Module 7">
-            <button type="button" role="tab" aria-selected="true" class="level-tab active" data-level="beginner">Level 1: Beginner</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="math">Level 2: Mathematical</button>
-            <button type="button" role="tab" aria-selected="false" class="level-tab" data-level="code">Level 3: JavaScript</button>
-          </div>
-          <div class="level-pane active" data-pane="beginner">
-            Like mixing paint colors in exact proportions (14% of Token 1, 43% of Token 2, 43% of Token 3), each dimension of the output is the weighted average of the Value vectors.
-          </div>
-          <div class="level-pane" data-pane="math">
-            $\text{Output}_{d} = \sum_{j=1}^{n} \alpha_j V_{j,d}$ for each dimension $d \in \{1, \dots, d_v\}$.
-          </div>
-          <div class="level-pane" data-pane="code">
-<pre><code>function calculateWeightedSum(weights, values) {
-  const dim = values[0].length;
-  return Array.from({ length: dim }, (_, d) =>
-    weights.reduce((sum, w, i) => sum + w * values[i][d], 0)
-  );
-}</code></pre>
+            <div class="m7-mixer-grid" id="m7-mixer-controls"></div>
+            <div class="m7-math-breakdown" id="m7-math-breakdown" aria-live="polite"></div>
           </div>
         </div>
 
@@ -1009,65 +720,56 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
       </section>
 
       <!-- ========================================================= -->
-      <!-- SECTION 5: COMPLETE END-TO-END ATTENTION CALCULATOR -->
+      <!-- CHAPTER 7: COMPLETE SCALED DOT-PRODUCT SELF-ATTENTION -->
       <!-- ========================================================= -->
       <section id="e2e-calculator" class="lesson-section centerpiece-section" data-module="e2e-calculator">
         <div class="section-header">
           <div>
-            <span class="module-tag pill-cyan">Centerpiece Playground</span>
-            <h2>Complete End-to-End Attention Calculator</h2>
+            <span class="module-tag pill-cyan">Chapter 7 · Centerpiece Pipeline</span>
+            <h2>Complete Scaled Dot-Product Self-Attention</h2>
           </div>
           <button type="button" class="mark-complete-btn" data-complete-target="e2e-calculator">
             <span class="check-icon">○</span> Mark Complete
           </button>
         </div>
 
-        <p class="section-intro">
-          Now put all four steps together! Below is a complete 3-token, 4-dimensional ($d_{\text{model}}=4, d_k=3$) attention pipeline. Edit any number in <code>X</code>, <code class="c-q">W_Q</code>, <code class="c-k">W_K</code>, or <code class="c-v">W_V</code> and watch every matrix recalculate in real time.
-        </p>
+        <div class="chapter-reader learn-only" data-chapter="ch7"></div>
 
-        <div class="disclaimer-banner">
-          <i data-lucide="info" aria-hidden="true"></i>
-          <div>
-            <strong>Dataset note:</strong> The default matrices below (<code>X</code>, <code>W_Q</code>, <code>W_K</code>, <code>W_V</code>) are a clean illustrative educational dataset built for live browser computation — they are not claimed to be the exact numerical matrices from the reference infographic.
+        <div class="playground-only" data-playground-for="ch7">
+          <div class="mode-bridge-bar">
+            <span>Step through the entire 7-stage pipeline or edit any matrix cell live</span>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-learn="e2e-calculator">Read Chapter 7 walkthrough &amp; derivation</button>
           </div>
-        </div>
 
-        <!-- Editable Input Matrices -->
-        <div class="interactive-panel">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="table-2" aria-hidden="true"></i>
-              Editable Input &amp; Projection Matrices (n = 3, d<sub>model</sub> = 4, d<sub>k</sub> = 3)
-            </span>
-            <div class="toolbar-actions">
-              <button type="button" id="e2e-next-btn" class="btn btn-primary btn-sm">
-                <i data-lucide="step-forward" aria-hidden="true"></i> Calculate Next Step
-              </button>
-              <button type="button" id="e2e-all-btn" class="btn btn-secondary btn-sm">
-                <i data-lucide="fast-forward" aria-hidden="true"></i> Calculate All
-              </button>
-              <button type="button" id="e2e-detail-btn" class="btn btn-ghost btn-sm" aria-pressed="false">
-                <i data-lucide="search" aria-hidden="true"></i> Show Detailed Calculation
-              </button>
-              <button type="button" id="e2e-reset-btn" class="btn btn-outline btn-sm">
-                <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Example
-              </button>
+          <div class="disclaimer-banner">
+            <i data-lucide="info" aria-hidden="true"></i>
+            <div>
+              <strong>Dataset note:</strong> The default matrices below (<code>X</code>, <code>W_Q</code>, <code>W_K</code>, <code>W_V</code>) are a clean illustrative educational dataset built for live browser computation — they are not claimed to be the exact numerical matrices from the reference infographic.
             </div>
           </div>
 
-          <div class="e2e-inputs-grid" id="e2e-inputs-grid"></div>
+          <div class="interactive-panel">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="table-2" aria-hidden="true"></i> Attention Pipeline Debugger (n = 3, d<sub>model</sub> = 4, d<sub>k</sub> = 3)</span>
+              <div class="toolbar-actions">
+                <button type="button" id="e2e-prev-btn" class="btn btn-ghost btn-sm"><i data-lucide="step-back" aria-hidden="true"></i> Previous Step</button>
+                <button type="button" id="e2e-next-btn" class="btn btn-primary btn-sm"><i data-lucide="step-forward" aria-hidden="true"></i> Next Step</button>
+                <button type="button" id="e2e-all-btn" class="btn btn-secondary btn-sm"><i data-lucide="fast-forward" aria-hidden="true"></i> Run All</button>
+                <button type="button" id="e2e-replay-btn" class="btn btn-ghost btn-sm"><i data-lucide="play" aria-hidden="true"></i> Replay</button>
+                <button type="button" id="e2e-detail-btn" class="btn btn-ghost btn-sm" aria-pressed="false"><i data-lucide="search" aria-hidden="true"></i> Show Derivation</button>
+                <button type="button" id="e2e-reset-btn" class="btn btn-outline btn-sm"><i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset</button>
+              </div>
+            </div>
 
-          <!-- 7-Stage Connected Pipeline -->
-          <div class="e2e-pipeline-nav" id="e2e-pipeline-nav" role="tablist" aria-label="End-to-end attention calculation stages"></div>
-
-          <!-- Active Stage Output View -->
-          <div class="e2e-stage-output" id="e2e-stage-output" aria-live="polite"></div>
+            <div class="e2e-inputs-grid" id="e2e-inputs-grid"></div>
+            <div class="e2e-pipeline-nav" id="e2e-pipeline-nav" role="tablist" aria-label="End-to-end attention calculation stages"></div>
+            <div class="e2e-stage-output" id="e2e-stage-output" aria-live="polite"></div>
+          </div>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- SECTION 6: INTERACTIVE ATTENTION HEATMAP -->
+      <!-- INTERACTIVE ATTENTION HEATMAP -->
       <!-- ========================================================= -->
       <section id="attention-heatmap-section" class="lesson-section" data-module="attention-heatmap-section">
         <div class="section-header">
@@ -1080,16 +782,11 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
           </button>
         </div>
 
-        <p class="section-intro">
-          <strong>“Each row represents how strongly one token attends to every token in the sequence.”</strong> Hover over any cell to inspect its exact weight, click a cell to compare its Query &amp; Key vectors, or click a row label to see that token’s full distribution.
-        </p>
+        <p class="section-intro"><strong>“Each row represents how strongly one token attends to every token in the sequence.”</strong> Click any cell to inspect its Q/K vectors or click a row to plot its distribution.</p>
 
         <div class="interactive-panel">
           <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="layout-grid" aria-hidden="true"></i>
-              3 × 3 Attention Weight Matrix
-            </span>
+            <span class="toolbar-title"><i data-lucide="layout-grid" aria-hidden="true"></i> 3 × 3 Attention Weight Matrix</span>
             <div class="segmented" role="group" aria-label="Heatmap dataset mode">
               <button type="button" class="seg-btn active" data-hm-mode="live">Live Calculator Matrix</button>
               <button type="button" class="seg-btn" data-hm-mode="illustrative">Illustrative Sharp Example</button>
@@ -1104,7 +801,7 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
       </section>
 
       <!-- ========================================================= -->
-      <!-- SECTION 7: SENTENCE-LEVEL ATTENTION VISUALIZATION -->
+      <!-- SENTENCE-LEVEL ATTENTION EXPLORER -->
       <!-- ========================================================= -->
       <section id="sentence-viz-section" class="lesson-section" data-module="sentence-viz-section">
         <div class="section-header">
@@ -1117,16 +814,9 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
           </button>
         </div>
 
-        <p class="section-intro">
-          Watch how changing the active <strong class="c-q">Query</strong> token redirects attention across the full 10-token sentence: <em>“The cat sat on the mat because it was tired.”</em>
-        </p>
-
         <div class="interactive-panel">
           <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="network" aria-hidden="true"></i>
-              Token-to-Token Attention Graph
-            </span>
+            <span class="toolbar-title"><i data-lucide="network" aria-hidden="true"></i> Token-to-Token Attention Graph</span>
             <div class="toolbar-actions">
               <label for="s7-token-select" class="field-label-inline">Query Token:</label>
               <select id="s7-token-select" class="select-input select-sm">
@@ -1145,203 +835,284 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
           </div>
 
           <div class="s7-details-grid" id="s7-details-grid" aria-live="polite"></div>
-
-          <div class="disclaimer-banner">
-            <i data-lucide="info" aria-hidden="true"></i>
-            <div>
-              <strong>Simulated educational values:</strong> The Query vectors and attention profiles in this 10-token explorer are clearly labelled illustrative examples (whose weighted Value sum is computed live in JavaScript), not weights extracted from a trained language model.
-            </div>
-          </div>
         </div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- SECTION 8: SELF-ATTENTION VS CROSS-ATTENTION -->
+      <!-- ATTENTION FLOW EXPLORER & SYNCHRONIZED MATRIX COMPARISON -->
       <!-- ========================================================= -->
+      <section id="flow-and-comparison" class="lesson-section" data-module="flow-and-comparison">
+        <div class="section-header">
+          <div>
+            <span class="module-tag">Visual Explorers</span>
+            <h2>Attention Flow Explorer &amp; Matrix Comparison</h2>
+          </div>
+          <button type="button" class="mark-complete-btn" data-complete-target="flow-and-comparison">
+            <span class="check-icon">○</span> Mark Complete
+          </button>
+        </div>
+        <div id="flow-explorer-root"></div>
+        <div id="matrix-comparison-root" style="margin-top:18px;"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- BEYOND BASIC ATTENTION: CHAPTERS 8 – 18 -->
+      <!-- ========================================================= -->
+      <section id="explore-further" class="lesson-section" data-module="explore-further" style="border-color:rgba(167,139,250,0.35);">
+        <div class="section-header">
+          <div>
+            <span class="module-tag pill-purple">Part II · Chapters 8–18</span>
+            <h2>Beyond Basic Attention</h2>
+          </div>
+        </div>
+        <p class="section-intro">
+          Transition from core single-head self-attention to full Transformer architectures: cross-attention, causal masking, multi-head projections, positional encodings, Transformer blocks, quadratic complexity, KV caching, MQA/GQA, FlashAttention, and fundamental limitations.
+        </p>
+        <div class="advanced-tabs" id="s14-tabs" role="tablist" aria-label="Quick topic summary tabs" style="display:none;"></div>
+        <div class="advanced-panel" id="s14-panel" aria-live="polite" style="display:none;"></div>
+      </section>
+
+      <!-- CHAPTER 8: SELF VS CROSS-ATTENTION -->
       <section id="self-vs-cross" class="lesson-section" data-module="self-vs-cross">
         <div class="section-header">
           <div>
-            <span class="module-tag">Architecture Comparison</span>
+            <span class="module-tag">Chapter 8 · Encoder-Decoder Attention</span>
             <h2>Self-Attention vs. Cross-Attention</h2>
           </div>
-          <button type="button" class="mark-complete-btn" data-complete-target="self-vs-cross">
-            <span class="check-icon">○</span> Mark Complete
-          </button>
+          <button type="button" class="mark-complete-btn" data-complete-target="self-vs-cross"><span class="check-icon">○</span> Mark Complete</button>
         </div>
 
-        <p class="section-intro">
-          Both mechanisms use the exact same attention formula — the only difference is <strong>where Q, K, and V come from</strong>.
-        </p>
+        <div class="chapter-reader learn-only" data-chapter="ch8"></div>
 
-        <div class="comparison-two-col">
-          <article class="arch-card">
-            <h3>Self-Attention</h3>
-            <p class="arch-sub"><strong>Same sequence</strong> supplies Q, K, and V.</p>
-            <div class="arch-flow-box">
-              <div class="seq-box">Input Sequence: <code>The cat sat</code></div>
-              <div class="split-arrows">↓ splits into ↓</div>
-              <div class="qkv-trio">
-                <span class="pill-q">Q (from Input)</span>
-                <span class="pill-k">K (from Input)</span>
-                <span class="pill-v">V (from Input)</span>
+        <div class="playground-only" data-playground-for="ch8">
+          <div class="comparison-two-col">
+            <article class="arch-card">
+              <h3>Self-Attention</h3>
+              <p class="arch-sub"><strong>Same sequence</strong> supplies Q, K, and V.</p>
+              <div class="arch-flow-box">
+                <div class="seq-box">Input Sequence: <code>The cat sat</code></div>
+                <div class="split-arrows">↓ splits into ↓</div>
+                <div class="qkv-trio"><span class="pill-q">Q</span><span class="pill-k">K</span><span class="pill-v">V</span></div>
               </div>
-            </div>
-            <p class="arch-desc">Used inside GPT decoders and BERT encoders so tokens in a sentence can gather context from one another.</p>
-          </article>
-
-          <article class="arch-card">
-            <h3>Cross-Attention</h3>
-            <p class="arch-sub"><strong>Two sequences:</strong> Decoder supplies Q; Encoder supplies K &amp; V.</p>
-            <div class="arch-flow-box">
-              <div class="dual-seq">
-                <div class="seq-box seq-dec">Decoder (French): <code>Le chat</code> → <strong class="c-q">Q</strong></div>
-                <div class="seq-box seq-enc">Encoder (English): <code>The cat sat</code> → <strong class="c-k">K</strong>, <strong class="c-v">V</strong></div>
+            </article>
+            <article class="arch-card">
+              <h3>Cross-Attention</h3>
+              <p class="arch-sub"><strong>Two sequences:</strong> Decoder supplies Q; Encoder supplies K &amp; V.</p>
+              <div class="arch-flow-box">
+                <div class="dual-seq">
+                  <div class="seq-box seq-dec">Decoder: <code>Le chat</code> → <strong class="c-q">Q</strong></div>
+                  <div class="seq-box seq-enc">Encoder: <code>The cat sat</code> → <strong class="c-k">K</strong>, <strong class="c-v">V</strong></div>
+                </div>
               </div>
-            </div>
-            <p class="arch-desc">Used in encoder-decoder translation or image-to-text models so the output sequence can “read” from the source sequence.</p>
-          </article>
-        </div>
-
-        <!-- Interactive Cross-Attention Translator Demo -->
-        <div class="interactive-panel">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="languages" aria-hidden="true"></i>
-              Interactive Cross-Attention Demo (Decoder Query → Encoder Keys/Values)
-            </span>
+            </article>
           </div>
-          <p class="sub-caption">Click a French decoder token (<strong class="c-q">Query</strong>) to see which English encoder tokens (<strong class="c-k">Key</strong> / <strong class="c-v">Value</strong>) it attends to:</p>
-          <div class="cross-demo-stage" id="s8-cross-demo"></div>
+          <div class="interactive-panel">
+            <div class="panel-toolbar"><span class="toolbar-title"><i data-lucide="languages" aria-hidden="true"></i> Interactive Cross-Attention Demo</span></div>
+            <div class="cross-demo-stage" id="s8-cross-demo"></div>
+          </div>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SECTION 9: CAUSAL MASKING -->
-      <!-- ========================================================= -->
+      <!-- CHAPTER 9: CAUSAL ATTENTION & MASKING -->
       <section id="causal-masking" class="lesson-section" data-module="causal-masking">
         <div class="section-header">
           <div>
-            <span class="module-tag">Autoregressive Generation</span>
-            <h2>Causal Masking: No Peeking at the Future</h2>
+            <span class="module-tag">Chapter 9 · Autoregressive Masking</span>
+            <h2>Causal Attention and Masking</h2>
           </div>
-          <button type="button" class="mark-complete-btn" data-complete-target="causal-masking">
-            <span class="check-icon">○</span> Mark Complete
-          </button>
+          <button type="button" class="mark-complete-btn" data-complete-target="causal-masking"><span class="check-icon">○</span> Mark Complete</button>
         </div>
 
-        <p class="section-intro">
-          When a generative language model predicts the next word left-to-right, token 1 (<code>The</code>) cannot be allowed to peek at token 2 (<code>cat</code>) or token 3 (<code>sat</code>) during training — otherwise it would cheat instead of learning to predict!
-        </p>
+        <div class="chapter-reader learn-only" data-chapter="ch9"></div>
 
-        <div class="equation-card">
-          <div class="formula-math math-block">
-            $$\text{Attention}({\color{#3B82F6}Q}, {\color{#A78BFA}K}, {\color{#FB923C}V}) = \text{softmax}\!\left(\frac{{\color{#3B82F6}Q}{\color{#A78BFA}K}^T + M}{\sqrt{d_k}}\right){\color{#FB923C}V}$$
+        <div class="playground-only" data-playground-for="ch9">
+          <div class="interactive-panel">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="shield-alert" aria-hidden="true"></i> Live Causal Mask Simulator</span>
+              <button type="button" id="s9-mask-toggle" class="btn btn-primary btn-sm" aria-pressed="true"><i data-lucide="lock" aria-hidden="true"></i> Enable Causal Mask: ON</button>
+            </div>
+            <div class="s9-grid" id="s9-mask-stage" aria-live="polite"></div>
           </div>
-          <p class="eq-note">
-            Mask matrix $M$ holds <code>0</code> for allowed past/present positions ($j \le i$) and <code>−∞</code> for blocked future positions ($j &gt; i$). Because $e^{-\infty} = 0$, softmax assigns <strong>0.00</strong> weight to future tokens! (By contrast, bidirectional encoders like BERT generally allow tokens to attend in both directions using padding masks or specialized masks rather than causal masking.)
-          </p>
-        </div>
-
-        <div class="interactive-panel">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="shield-alert" aria-hidden="true"></i>
-              Live Causal Mask Simulator (Connected to End-to-End Calculator)
-            </span>
-            <button type="button" id="s9-mask-toggle" class="btn btn-primary btn-sm" aria-pressed="true">
-              <i data-lucide="lock" aria-hidden="true"></i> Enable Causal Mask: ON
-            </button>
-          </div>
-
-          <div class="s9-grid" id="s9-mask-stage" aria-live="polite"></div>
+          <div class="interactive-panel" id="ch9-mask-editor"></div>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SECTION 10: MULTI-HEAD ATTENTION -->
-      <!-- ========================================================= -->
+      <!-- CHAPTER 10: MULTI-HEAD ATTENTION -->
       <section id="multi-head" class="lesson-section" data-module="multi-head">
         <div class="section-header">
           <div>
-            <span class="module-tag">Parallel Perspectives</span>
+            <span class="module-tag">Chapter 10 · Parallel Subspaces</span>
             <h2>Multi-Head Attention</h2>
           </div>
-          <button type="button" class="mark-complete-btn" data-complete-target="multi-head">
-            <span class="check-icon">○</span> Mark Complete
-          </button>
+          <button type="button" class="mark-complete-btn" data-complete-target="multi-head"><span class="check-icon">○</span> Mark Complete</button>
         </div>
 
-        <p class="section-intro">
-          <strong>What if one attention mechanism is not enough?</strong> A single head averages one set of relationships. Multi-head attention runs several independent attention “heads” in parallel so the model can track multiple patterns simultaneously, then concatenates them together.
-        </p>
+        <div class="chapter-reader learn-only" data-chapter="ch10"></div>
 
-        <div class="equation-card">
-          <div class="formula-math math-block">
-            $$\text{MultiHead}({\color{#3B82F6}Q}, {\color{#A78BFA}K}, {\color{#FB923C}V}) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)W_O, \quad \text{head}_i = \text{Attention}(QW_{Q_i}, KW_{K_i}, VW_{V_i})$$
-          </div>
-        </div>
-
-        <div class="interactive-panel">
-          <div class="panel-toolbar">
-            <span class="toolbar-title">
-              <i data-lucide="git-fork" aria-hidden="true"></i>
-              4-Head Attention Explorer &amp; Concatenation
-            </span>
-            <div class="toolbar-actions">
-              <button type="button" id="s10-compare-all-btn" class="btn btn-secondary btn-sm" aria-pressed="false">
-                Compare All 4 Heads
-              </button>
+        <div class="playground-only" data-playground-for="ch10">
+          <div class="interactive-panel">
+            <div class="panel-toolbar">
+              <span class="toolbar-title"><i data-lucide="git-fork" aria-hidden="true"></i> 4-Head Attention Explorer &amp; Concatenation</span>
+              <div class="toolbar-actions"><button type="button" id="s10-compare-all-btn" class="btn btn-secondary btn-sm" aria-pressed="false">Compare All 4 Heads</button></div>
             </div>
+            <div class="head-tabs" id="s10-head-tabs" role="tablist" aria-label="Select attention head"></div>
+            <div id="s10-head-view" aria-live="polite"></div>
           </div>
-
-          <div class="head-tabs" id="s10-head-tabs" role="tablist" aria-label="Select attention head"></div>
-          <div id="s10-head-view" aria-live="polite"></div>
-
-          <div class="disclaimer-banner">
-            <i data-lucide="info" aria-hidden="true"></i>
-            <div>
-              <strong>Illustrative head roles:</strong> Labels like “Local”, “Related Words”, or “Grammar” illustrate how different heads <em>can</em> specialize. Real learned heads do not have guaranteed or human-interpretable roles.
-            </div>
-          </div>
+          <div class="interactive-panel" id="ch10-headcount-sim"></div>
         </div>
 
         <div class="quiz-block" data-quiz-module="multi-head"></div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SECTION 11: MASTERY CHECK SUMMARY -->
-      <!-- ========================================================= -->
-      <section id="final-quiz" class="lesson-section" data-module="final-quiz">
+      <!-- CHAPTER 11: POSITIONAL ENCODING -->
+      <section id="chapter-11" class="lesson-section" data-module="chapter-11">
         <div class="section-header">
-          <div>
-            <span class="module-tag pill-green">Knowledge Assessment</span>
-            <h2>Mastery Check &amp; Progress Summary</h2>
-          </div>
-          <button type="button" id="reset-quiz-btn" class="btn btn-ghost btn-sm">Reset All Quizzes</button>
+          <div><span class="module-tag">Chapter 11 · Order &amp; Rotation</span><h2>Positional Encoding &amp; RoPE</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-11"><span class="check-icon">○</span> Mark Complete</button>
         </div>
-        <div id="final-quiz-dashboard" class="quiz-dashboard"></div>
+        <div class="chapter-reader learn-only" data-chapter="ch11"></div>
+        <div class="playground-only interactive-panel" id="ch11-pe-sim"></div>
+        <div class="quiz-block" data-quiz-module="chapter-11"></div>
+      </section>
+
+      <!-- CHAPTER 12: RESIDUAL CONNECTIONS, LAYERNORM & FFN -->
+      <section id="chapter-12" class="lesson-section" data-module="chapter-12">
+        <div class="section-header">
+          <div><span class="module-tag">Chapter 12 · Transformer Blocks</span><h2>Residual Connections, Layer Normalization, and Feed-Forward Networks</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-12"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch12"></div>
+        <div class="playground-only interactive-panel" id="ch12-block-sim"></div>
+        <div class="quiz-block" data-quiz-module="chapter-12"></div>
+      </section>
+
+      <!-- CHAPTER 13: ATTENTION COMPLEXITY -->
+      <section id="chapter-13" class="lesson-section" data-module="chapter-13">
+        <div class="section-header">
+          <div><span class="module-tag">Chapter 13 · Efficient Attention</span><h2>Attention Complexity &amp; Quadratic Scaling</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-13"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch13"></div>
+        <div class="playground-only interactive-panel" id="ch13-complexity-sim"></div>
+        <div class="quiz-block" data-quiz-module="chapter-13"></div>
+      </section>
+
+      <!-- CHAPTER 14: KV CACHE -->
+      <section id="chapter-14" class="lesson-section" data-module="chapter-14">
+        <div class="section-header">
+          <div><span class="module-tag">Chapter 14 · Efficient Inference</span><h2>KV Cache</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-14"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch14"></div>
+        <div class="playground-only interactive-panel" id="ch14-kv-sim"></div>
+        <div class="quiz-block" data-quiz-module="chapter-14"></div>
+      </section>
+
+      <!-- CHAPTER 15: MQA & GQA -->
+      <section id="chapter-15" class="lesson-section" data-module="chapter-15">
+        <div class="section-header">
+          <div><span class="module-tag">Chapter 15 · Head Sharing</span><h2>Multi-Query Attention (MQA) and Grouped-Query Attention (GQA)</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-15"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch15"></div>
+        <div class="playground-only interactive-panel" id="ch15-gqa-sim"></div>
+        <div class="quiz-block" data-quiz-module="chapter-15"></div>
+      </section>
+
+      <!-- CHAPTER 16: FLASHATTENTION -->
+      <section id="chapter-16" class="lesson-section" data-module="chapter-16">
+        <div class="section-header">
+          <div><span class="module-tag">Chapter 16 · IO-Aware Exact Attention</span><h2>FlashAttention</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-16"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch16"></div>
+        <div class="playground-only interactive-panel" id="ch16-flash-sim"></div>
+        <div class="quiz-block" data-quiz-module="chapter-16"></div>
+      </section>
+
+      <!-- CHAPTER 17: LIMITATIONS OF ATTENTION -->
+      <section id="chapter-17" class="lesson-section" data-module="chapter-17">
+        <div class="section-header">
+          <div><span class="module-tag">Chapter 17 · Critical Thinking</span><h2>Limitations of Attention</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-17"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch17"></div>
+      </section>
+
+      <!-- CHAPTER 18: WHERE ATTENTION IS USED -->
+      <section id="chapter-18" class="lesson-section" data-module="chapter-18">
+        <div class="section-header">
+          <div><span class="module-tag">Chapter 18 · Real-World Modalities</span><h2>Where Attention Is Used</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="chapter-18"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div class="chapter-reader learn-only" data-chapter="ch18"></div>
       </section>
 
       <!-- ========================================================= -->
-      <!-- SECTION 14: EXPLORE FURTHER (OPTIONAL ADVANCED TOPICS) -->
+      <!-- WHAT-IF EXPERIMENTS -->
       <!-- ========================================================= -->
-      <section id="explore-further" class="lesson-section" data-module="explore-further">
+      <section id="what-if-lab" class="lesson-section" data-module="what-if-lab">
         <div class="section-header">
-          <div>
-            <span class="module-tag pill-purple">Optional · Explore Further</span>
-            <h2>Beyond Basic Self-Attention</h2>
-          </div>
-          <button type="button" class="mark-complete-btn" data-complete-target="explore-further">
-            <span class="check-icon">○</span> Mark Complete
-          </button>
+          <div><span class="module-tag pill-cyan">Interactive Labs</span><h2>What-If Experiments (9 Guided Scenarios)</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="what-if-lab"><span class="check-icon">○</span> Mark Complete</button>
         </div>
+        <div id="what-if-root"></div>
+      </section>
 
-        <p class="section-intro">
-          Once you are comfortable with the 4-step self-attention pipeline above, explore how modern Transformers scale attention to long contexts and fast generation.
-        </p>
+      <!-- ========================================================= -->
+      <!-- ARCHITECTURE EXPLORER -->
+      <!-- ========================================================= -->
+      <section id="architecture-explorer" class="lesson-section" data-module="architecture-explorer">
+        <div class="section-header">
+          <div><span class="module-tag pill-purple">System Blueprint</span><h2>Transformer Encoder &amp; Decoder Architecture Explorer</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="architecture-explorer"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="architecture-explorer-root"></div>
+      </section>
 
-        <div class="advanced-tabs" id="s14-tabs" role="tablist" aria-label="Advanced attention topics"></div>
-        <div class="advanced-panel" id="s14-panel" aria-live="polite"></div>
+      <!-- ========================================================= -->
+      <!-- FORMULA LIBRARY & STEP-BY-STEP DERIVATIONS -->
+      <!-- ========================================================= -->
+      <section id="formula-explorer" class="lesson-section" data-module="formula-explorer">
+        <div class="section-header">
+          <div><span class="module-tag">Reference Library</span><h2>Formula Explorer &amp; Equation Derivations</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="formula-explorer"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="formula-explorer-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- INTERACTIVE GLOSSARY (30+ TERMS) -->
+      <!-- ========================================================= -->
+      <section id="glossary-section" class="lesson-section" data-module="glossary-section">
+        <div class="section-header">
+          <div><span class="module-tag">Reference Library</span><h2>Interactive Glossary (30 Essential Terms)</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="glossary-section"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="glossary-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ATTENTION CHALLENGES -->
+      <!-- ========================================================= -->
+      <section id="challenges-section" class="lesson-section" data-module="challenges-section">
+        <div class="section-header">
+          <div><span class="module-tag pill-green">Hands-On Practice</span><h2>Attention Challenges (Beginner, Intermediate &amp; Advanced)</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="challenges-section"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="challenges-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- MASTERY CHECK & PERSONAL LEARNING DASHBOARD -->
+      <!-- ========================================================= -->
+      <section id="learning-dashboard" class="lesson-section" data-module="learning-dashboard">
+        <div class="section-header">
+          <div><span class="module-tag pill-green">Personal Tracker</span><h2>Learning Progress Dashboard, Bookmarks &amp; Notes</h2></div>
+          <button type="button" id="reset-quiz-btn" class="btn btn-ghost btn-sm">Reset All Quizzes</button>
+        </div>
+        <div id="final-quiz-dashboard" class="quiz-dashboard"></div>
+        <div id="personal-dashboard-root" style="margin-top:16px;"></div>
       </section>
     </main>
 
@@ -1357,17 +1128,13 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
       <div class="inspector-body" id="inspector-body">
         <div class="inspector-card">
           <span class="pill pill-cyan">Current Focus</span>
-          <h4 id="inspector-title">Module 1: What is Attention?</h4>
-          <p id="inspector-summary">
-            Every token gathers context from other tokens using mathematical compatibility scores, not human reading comprehension.
-          </p>
+          <h4 id="inspector-title">Chapter 1: Foundations of Attention</h4>
+          <p id="inspector-summary">Every token gathers context from other tokens using mathematical compatibility scores, not human reading comprehension.</p>
         </div>
 
         <div class="inspector-card">
           <h4>Latest Interaction Readout</h4>
-          <div id="inspector-live-event" class="inspector-live-event">
-            Interact with any token, slider, or matrix cell to inspect live numbers here.
-          </div>
+          <div id="inspector-live-event" class="inspector-live-event">Interact with any token, slider, or matrix cell to inspect live numbers here.</div>
         </div>
 
         <div class="inspector-card">
@@ -1392,47 +1159,65 @@ const scaledScores = scaleScores(rawScores, dk);</code></pre>
             <button type="button" class="chip-btn" data-term="exp">e^x</button>
             <button type="button" class="chip-btn" data-term="norm">Normalization</button>
           </div>
-          <div id="glossary-definition" class="glossary-definition" aria-live="polite">
-            Click any term above for a jargon-free definition.
-          </div>
+          <div id="glossary-definition" class="glossary-definition" aria-live="polite">Click any term above for a jargon-free definition.</div>
         </div>
       </div>
     </aside>
   </div>
 
-  <!-- Native Modal Dialog for JavaScript Math Engine Inspector -->
+  <!-- Native Modal Dialogs -->
   <dialog id="js-engine-dialog" class="code-dialog" aria-labelledby="js-dialog-title">
     <div class="dialog-header">
-      <div>
-        <span class="pill pill-cyan">Vanilla ES6+ Math Engine</span>
-        <h2 id="js-dialog-title">Live JavaScript Attention Functions</h2>
-      </div>
-      <button type="button" id="js-dialog-close" class="icon-btn" aria-label="Close JavaScript engine dialog">
-        <i data-lucide="x" aria-hidden="true"></i>
-      </button>
+      <div><span class="pill pill-cyan">Vanilla ES6+ Math Engine</span><h2 id="js-dialog-title">Live JavaScript Attention Functions</h2></div>
+      <button type="button" id="js-dialog-close" class="icon-btn" aria-label="Close JavaScript engine dialog"><i data-lucide="x" aria-hidden="true"></i></button>
     </div>
     <div class="dialog-body">
-      <p>
-        Every single calculation on this page is executed by clean, pure JavaScript helper functions in <code>script.js</code> with dimension checks and zero external ML libraries. Click <strong>Run Live Check</strong> to execute the pipeline on the current calculator matrices right now.
-      </p>
+      <p>Every calculation on Attentio is executed by pure JavaScript helper functions in <code>script.js</code> with dimension checks and zero external ML libraries.</p>
       <div class="dialog-actions-row">
-        <button type="button" id="run-js-self-test" class="btn btn-primary btn-sm">
-          <i data-lucide="terminal" aria-hidden="true"></i> Run Live Pipeline Check
-        </button>
+        <button type="button" id="run-js-self-test" class="btn btn-primary btn-sm"><i data-lucide="terminal" aria-hidden="true"></i> Run Live Pipeline Check</button>
         <span id="js-self-test-status" class="mono-badge"></span>
       </div>
       <pre id="js-live-output" class="dialog-console" aria-live="polite"></pre>
     </div>
   </dialog>
 
+  <dialog id="search-dialog" class="code-dialog" aria-labelledby="search-dialog-title">
+    <div class="dialog-header">
+      <div><span class="pill pill-cyan">Instant Client-Side Search</span><h2 id="search-dialog-title">Search Chapters, Formulas &amp; Glossary</h2></div>
+      <button type="button" id="search-dialog-close" class="icon-btn" aria-label="Close search"><i data-lucide="x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dialog-body">
+      <div class="input-with-btn">
+        <input type="search" id="global-search-input" placeholder="Search Query, Softmax, RoPE, KV cache, FlashAttention…" autocomplete="off" aria-label="Search Attentio learning library">
+      </div>
+      <div id="global-search-results" class="search-results-list" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <dialog id="glossary-popover-dialog" class="code-dialog" aria-labelledby="glossary-pop-title">
+    <div class="dialog-header">
+      <div><span class="pill pill-purple">Glossary Definition</span><h2 id="glossary-pop-title">Term</h2></div>
+      <button type="button" id="glossary-pop-close" class="icon-btn" aria-label="Close definition"><i data-lucide="x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dialog-body" id="glossary-pop-body"></div>
+  </dialog>
+
+  <dialog id="reading-prefs-dialog" class="code-dialog" aria-labelledby="prefs-dialog-title">
+    <div class="dialog-header">
+      <div><span class="pill pill-cyan">Reading Customization</span><h2 id="prefs-dialog-title">Reading Preferences &amp; Shortcuts</h2></div>
+      <button type="button" id="prefs-dialog-close" class="icon-btn" aria-label="Close preferences"><i data-lucide="x" aria-hidden="true"></i></button>
+    </div>
+    <div class="dialog-body" id="reading-prefs-body"></div>
+  </dialog>
+
+  <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="Back to top">
+    <i data-lucide="arrow-up" aria-hidden="true"></i> Top
+  </button>
+
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>
-        <strong>Attention Lab</strong> — Built with semantic HTML5, CSS3, and Vanilla ES6+ JavaScript. Zero frameworks, zero hardcoded results.
-      </p>
-      <p class="footer-note">
-        Illustrative 3-token matrices and sentence attention weights are educational demonstrations; all mathematical outputs are computed live in browser memory.
-      </p>
+      <p><strong>ATTENTIO</strong> — “Understand Attention. Explore Transformers. Learn by Experimenting.” Built with semantic HTML5, CSS3, and Vanilla ES6+ JavaScript.</p>
+      <p class="footer-note">All mathematical results are computed live in browser memory; illustrative examples are clearly distinguished from trained model weights.</p>
     </div>
   </footer>
 </body>
