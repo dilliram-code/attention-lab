@@ -38,6 +38,8 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="css/laboratory.css">
+  <link rel="stylesheet" href="css/transformer-builder.css">
 
   <!-- Core Engine & Modular Add-On Scripts (file:// compatible) -->
   <script defer src="script.js"></script>
@@ -45,6 +47,15 @@
   <script defer src="js/chapters-part2.js"></script>
   <script defer src="js/glossary-formulas.js"></script>
   <script defer src="js/experiments-challenges.js"></script>
+  <script defer src="js/experiment-storage.js"></script>
+  <script defer src="js/tensor-inspector.js"></script>
+  <script defer src="js/break-transformer.js"></script>
+  <script defer src="js/token-journey.js"></script>
+  <script defer src="js/attention-xray.js"></script>
+  <script defer src="js/transformer-builder.js"></script>
+  <script defer src="js/performance-lab.js"></script>
+  <script defer src="js/model-inference.js"></script>
+  <script defer src="js/research-corner.js"></script>
   <script defer src="js/search-progress.js"></script>
 </head>
 <body data-learning-mode="full" data-font-size="md" data-reading-width="comfort">
@@ -136,59 +147,68 @@
       </div>
 
       <nav aria-label="Course modules">
-        <div class="nav-group-label">1. Foundations</div>
+        <div class="nav-group-label">Learn · Foundations &amp; Math</div>
         <ul class="sidebar-nav-list" id="sidebar-nav-list">
-          <li><a href="#module-1" class="nav-link active" data-section="module-1"><span class="step-dot">1</span><span class="nav-title">Ch 1: Foundations of Attention</span><span class="step-check">✓</span></a></li>
-          <li><a href="#module-2" class="nav-link" data-section="module-2"><span class="step-dot">2</span><span class="nav-title">Ch 2: Words to Embeddings</span><span class="step-check">✓</span></a></li>
-        </ul>
-
-        <div class="nav-group-label">2. Mathematical Foundations</div>
-        <ul class="sidebar-nav-list">
+          <li><a href="#module-1" class="nav-link active" data-section="module-1"><span class="step-dot">1</span><span class="nav-title">Ch 1: Foundations</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-2" class="nav-link" data-section="module-2"><span class="step-dot">2</span><span class="nav-title">Ch 2: Embeddings</span><span class="step-check">✓</span></a></li>
           <li><a href="#module-3" class="nav-link" data-section="module-3"><span class="step-dot">3</span><span class="nav-title">Ch 3: Query, Key &amp; Value</span><span class="step-check">✓</span></a></li>
-          <li><a href="#module-4" class="nav-link" data-section="module-4"><span class="step-dot">4</span><span class="nav-title">Ch 4: Dot-Product &amp; Scores</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-4" class="nav-link" data-section="module-4"><span class="step-dot">4</span><span class="nav-title">Ch 4: Dot-Product Scores</span><span class="step-check">✓</span></a></li>
           <li><a href="#module-5" class="nav-link" data-section="module-5"><span class="step-dot">4b</span><span class="nav-title">Scaling by √d_k Lab</span><span class="step-check">✓</span></a></li>
-          <li><a href="#module-6" class="nav-link" data-section="module-6"><span class="step-dot">5</span><span class="nav-title">Ch 5: Softmax Distributions</span><span class="step-check">✓</span></a></li>
+          <li><a href="#module-6" class="nav-link" data-section="module-6"><span class="step-dot">5</span><span class="nav-title">Ch 5: Softmax</span><span class="step-check">✓</span></a></li>
           <li><a href="#module-7" class="nav-link" data-section="module-7"><span class="step-dot">6</span><span class="nav-title">Ch 6: Value Aggregation</span><span class="step-check">✓</span></a></li>
+          <li><a href="#e2e-calculator" class="nav-link" data-section="e2e-calculator"><span class="step-dot">7</span><span class="nav-title">Ch 7: Full Self-Attention</span><span class="step-check">✓</span></a></li>
         </ul>
 
-        <div class="nav-group-label">3. Core Attention</div>
+        <div class="nav-group-label">Learn · Architecture &amp; Efficiency</div>
         <ul class="sidebar-nav-list">
-          <li><a href="#e2e-calculator" class="nav-link" data-section="e2e-calculator"><span class="step-dot">7</span><span class="nav-title">Ch 7: Full Self-Attention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#self-vs-cross" class="nav-link" data-section="self-vs-cross"><span class="step-dot">8</span><span class="nav-title">Ch 8: Cross-Attention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#causal-masking" class="nav-link" data-section="causal-masking"><span class="step-dot">9</span><span class="nav-title">Ch 9: Causal Masking</span><span class="step-check">✓</span></a></li>
+          <li><a href="#multi-head" class="nav-link" data-section="multi-head"><span class="step-dot">10</span><span class="nav-title">Ch 10: Multi-Head</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-11" class="nav-link" data-section="chapter-11"><span class="step-dot">11</span><span class="nav-title">Ch 11: Positional Encoding</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-12" class="nav-link" data-section="chapter-12"><span class="step-dot">12</span><span class="nav-title">Ch 12: Transformer Blocks</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-13" class="nav-link" data-section="chapter-13"><span class="step-dot">13</span><span class="nav-title">Ch 13: Complexity</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-14" class="nav-link" data-section="chapter-14"><span class="step-dot">14</span><span class="nav-title">Ch 14: KV Cache</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-15" class="nav-link" data-section="chapter-15"><span class="step-dot">15</span><span class="nav-title">Ch 15: MQA &amp; GQA</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-16" class="nav-link" data-section="chapter-16"><span class="step-dot">16</span><span class="nav-title">Ch 16: FlashAttention</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-17" class="nav-link" data-section="chapter-17"><span class="step-dot">17</span><span class="nav-title">Ch 17: Limitations</span><span class="step-check">✓</span></a></li>
+          <li><a href="#chapter-18" class="nav-link" data-section="chapter-18"><span class="step-dot">18</span><span class="nav-title">Ch 18: Applications</span><span class="step-check">✓</span></a></li>
+        </ul>
+
+        <div class="nav-group-label">Playground &amp; Labs</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#real-vs-toy" class="nav-link" data-section="real-vs-toy"><span class="step-dot">⇄</span><span class="nav-title">Real vs Toy Transformer</span><span class="step-check">✓</span></a></li>
+          <li><a href="#break-transformer" class="nav-link" data-section="break-transformer"><span class="step-dot">💥</span><span class="nav-title">Break the Transformer</span><span class="step-check">✓</span></a></li>
+          <li><a href="#what-if-lab" class="nav-link" data-section="what-if-lab"><span class="step-dot">?</span><span class="nav-title">What-If Experiments</span><span class="step-check">✓</span></a></li>
+        </ul>
+
+        <div class="nav-group-label">Visualize</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#follow-a-token" class="nav-link" data-section="follow-a-token"><span class="step-dot">→</span><span class="nav-title">Follow a Token</span><span class="step-check">✓</span></a></li>
+          <li><a href="#attention-xray" class="nav-link" data-section="attention-xray"><span class="step-dot">X</span><span class="nav-title">Attention X-Ray</span><span class="step-check">✓</span></a></li>
+          <li><a href="#tensor-inspector" class="nav-link" data-section="tensor-inspector"><span class="step-dot">T</span><span class="nav-title">Tensor Inspector</span><span class="step-check">✓</span></a></li>
           <li><a href="#attention-heatmap-section" class="nav-link" data-section="attention-heatmap-section"><span class="step-dot">H</span><span class="nav-title">Attention Heatmap</span><span class="step-check">✓</span></a></li>
           <li><a href="#sentence-viz-section" class="nav-link" data-section="sentence-viz-section"><span class="step-dot">S</span><span class="nav-title">Sentence Attention</span><span class="step-check">✓</span></a></li>
           <li><a href="#flow-and-comparison" class="nav-link" data-section="flow-and-comparison"><span class="step-dot">F</span><span class="nav-title">Flow &amp; Matrix Compare</span><span class="step-check">✓</span></a></li>
         </ul>
 
-        <div class="nav-group-label">4. Transformer Architecture</div>
+        <div class="nav-group-label">Build</div>
         <ul class="sidebar-nav-list">
-          <li><a href="#self-vs-cross" class="nav-link" data-section="self-vs-cross"><span class="step-dot">8</span><span class="nav-title">Ch 8: Self vs Cross-Attention</span><span class="step-check">✓</span></a></li>
-          <li><a href="#causal-masking" class="nav-link" data-section="causal-masking"><span class="step-dot">9</span><span class="nav-title">Ch 9: Causal Masking</span><span class="step-check">✓</span></a></li>
-          <li><a href="#multi-head" class="nav-link" data-section="multi-head"><span class="step-dot">10</span><span class="nav-title">Ch 10: Multi-Head Attention</span><span class="step-check">✓</span></a></li>
-          <li><a href="#chapter-11" class="nav-link" data-section="chapter-11"><span class="step-dot">11</span><span class="nav-title">Ch 11: Positional Encoding</span><span class="step-check">✓</span></a></li>
-          <li><a href="#chapter-12" class="nav-link" data-section="chapter-12"><span class="step-dot">12</span><span class="nav-title">Ch 12: Transformer Blocks</span><span class="step-check">✓</span></a></li>
-        </ul>
-
-        <div class="nav-group-label">5. Efficient Attention</div>
-        <ul class="sidebar-nav-list">
-          <li><a href="#chapter-13" class="nav-link" data-section="chapter-13"><span class="step-dot">13</span><span class="nav-title">Ch 13: Attention Complexity</span><span class="step-check">✓</span></a></li>
-          <li><a href="#chapter-14" class="nav-link" data-section="chapter-14"><span class="step-dot">14</span><span class="nav-title">Ch 14: KV Cache</span><span class="step-check">✓</span></a></li>
-          <li><a href="#chapter-15" class="nav-link" data-section="chapter-15"><span class="step-dot">15</span><span class="nav-title">Ch 15: MQA &amp; GQA</span><span class="step-check">✓</span></a></li>
-          <li><a href="#chapter-16" class="nav-link" data-section="chapter-16"><span class="step-dot">16</span><span class="nav-title">Ch 16: FlashAttention</span><span class="step-check">✓</span></a></li>
-        </ul>
-
-        <div class="nav-group-label">6. Advanced Exploration</div>
-        <ul class="sidebar-nav-list">
-          <li><a href="#chapter-17" class="nav-link" data-section="chapter-17"><span class="step-dot">17</span><span class="nav-title">Ch 17: Limitations</span><span class="step-check">✓</span></a></li>
-          <li><a href="#chapter-18" class="nav-link" data-section="chapter-18"><span class="step-dot">18</span><span class="nav-title">Ch 18: Applications</span><span class="step-check">✓</span></a></li>
-        </ul>
-
-        <div class="nav-group-label">7. Reference &amp; Practice</div>
-        <ul class="sidebar-nav-list">
-          <li><a href="#what-if-lab" class="nav-link" data-section="what-if-lab"><span class="step-dot">?</span><span class="nav-title">What-If Experiments</span><span class="step-check">✓</span></a></li>
+          <li><a href="#transformer-builder" class="nav-link" data-section="transformer-builder"><span class="step-dot">⚙</span><span class="nav-title">Transformer Builder Studio</span><span class="step-check">✓</span></a></li>
           <li><a href="#architecture-explorer" class="nav-link" data-section="architecture-explorer"><span class="step-dot">A</span><span class="nav-title">Architecture Explorer</span><span class="step-check">✓</span></a></li>
+          <li><a href="#challenges-section" class="nav-link" data-section="challenges-section"><span class="step-dot">⚡</span><span class="nav-title">Attention Challenges</span><span class="step-check">✓</span></a></li>
+          <li><a href="#my-experiments" class="nav-link" data-section="my-experiments"><span class="step-dot">💾</span><span class="nav-title">My Experiments</span><span class="step-check">✓</span></a></li>
+        </ul>
+
+        <div class="nav-group-label">Research &amp; Reference</div>
+        <ul class="sidebar-nav-list">
+          <li><a href="#performance-lab" class="nav-link" data-section="performance-lab"><span class="step-dot">⏱</span><span class="nav-title">Performance Laboratory</span><span class="step-check">✓</span></a></li>
+          <li><a href="#research-corner" class="nav-link" data-section="research-corner"><span class="step-dot">📄</span><span class="nav-title">Research Corner</span><span class="step-check">✓</span></a></li>
           <li><a href="#formula-explorer" class="nav-link" data-section="formula-explorer"><span class="step-dot">Σ</span><span class="nav-title">Formula Library</span><span class="step-check">✓</span></a></li>
           <li><a href="#glossary-section" class="nav-link" data-section="glossary-section"><span class="step-dot">G</span><span class="nav-title">Glossary (30+ Terms)</span><span class="step-check">✓</span></a></li>
-          <li><a href="#challenges-section" class="nav-link" data-section="challenges-section"><span class="step-dot">⚡</span><span class="nav-title">Attention Challenges</span><span class="step-check">✓</span></a></li>
+        </ul>
+
+        <div class="nav-group-label">My Learning</div>
+        <ul class="sidebar-nav-list">
           <li><a href="#learning-dashboard" class="nav-link" data-section="learning-dashboard"><span class="step-dot">★</span><span class="nav-title">Learning Dashboard</span><span class="step-check">✓</span></a></li>
         </ul>
       </nav>
@@ -1101,6 +1121,105 @@ const X = tokens.map(tok => lookupOrHashEmbedding(tok));</code></pre></div>
           <button type="button" class="mark-complete-btn" data-complete-target="challenges-section"><span class="check-icon">○</span> Mark Complete</button>
         </div>
         <div id="challenges-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 1: REAL VS TOY TRANSFORMER -->
+      <!-- ========================================================= -->
+      <section id="real-vs-toy" class="lesson-section centerpiece-section" data-module="real-vs-toy">
+        <div class="section-header">
+          <div><span class="module-tag pill-cyan">Laboratory · Real vs. Toy</span><h2>Real Transformer vs. Toy Transformer</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="real-vs-toy"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="real-vs-toy-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 2: BREAK THE TRANSFORMER -->
+      <!-- ========================================================= -->
+      <section id="break-transformer" class="lesson-section" data-module="break-transformer">
+        <div class="section-header">
+          <div><span class="module-tag pill-purple">Experimental Lab · 10 Scenarios</span><h2>Break the Transformer</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="break-transformer"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="break-transformer-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 4: FOLLOW A TOKEN -->
+      <!-- ========================================================= -->
+      <section id="follow-a-token" class="lesson-section" data-module="follow-a-token">
+        <div class="section-header">
+          <div><span class="module-tag pill-cyan">Visualization · Token Journey</span><h2>Follow a Token — 9-Stage Journey Simulator</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="follow-a-token"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="follow-a-token-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 5: ATTENTION X-RAY -->
+      <!-- ========================================================= -->
+      <section id="attention-xray" class="lesson-section" data-module="attention-xray">
+        <div class="section-header">
+          <div><span class="module-tag pill-purple">Visualization · Multi-Layer &amp; Multi-Head</span><h2>Attention X-Ray</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="attention-xray"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="attention-xray-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 6: TENSOR INSPECTOR -->
+      <!-- ========================================================= -->
+      <section id="tensor-inspector" class="lesson-section" data-module="tensor-inspector">
+        <div class="section-header">
+          <div><span class="module-tag">Developer Lab · Shapes &amp; Precision</span><h2>Tensor Inspector &amp; Matrix Dimension Debugger</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="tensor-inspector"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="tensor-inspector-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 3: TRANSFORMER BUILDER STUDIO -->
+      <!-- ========================================================= -->
+      <section id="transformer-builder" class="lesson-section centerpiece-section" data-module="transformer-builder">
+        <div class="section-header">
+          <div><span class="module-tag pill-cyan">Build Lab · Interactive Architecture Canvas</span><h2>Transformer Builder Studio</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="transformer-builder"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="transformer-builder-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 7: ATTENTION PERFORMANCE LAB -->
+      <!-- ========================================================= -->
+      <section id="performance-lab" class="lesson-section" data-module="performance-lab">
+        <div class="section-header">
+          <div><span class="module-tag pill-purple">Systems &amp; Scaling</span><h2>Attention Performance Laboratory</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="performance-lab"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="performance-lab-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 8: MY EXPERIMENTS (SAVED HISTORY) -->
+      <!-- ========================================================= -->
+      <section id="my-experiments" class="lesson-section" data-module="my-experiments">
+        <div class="section-header">
+          <div><span class="module-tag pill-green">Reproducibility · JSON Import/Export</span><h2>My Experiments</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="my-experiments"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="my-experiments-root"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LABORATORY FEATURE 9: RESEARCH CORNER -->
+      <!-- ========================================================= -->
+      <section id="research-corner" class="lesson-section" data-module="research-corner">
+        <div class="section-header">
+          <div><span class="module-tag pill-purple">Literature &amp; Timeline</span><h2>Attention Research Corner</h2></div>
+          <button type="button" class="mark-complete-btn" data-complete-target="research-corner"><span class="check-icon">○</span> Mark Complete</button>
+        </div>
+        <div id="research-corner-root"></div>
       </section>
 
       <!-- ========================================================= -->
