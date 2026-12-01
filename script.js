@@ -814,12 +814,9 @@
      7. MODULE 4: STEP 1 — ATTENTION SCORES (DOT PRODUCT & HEATMAP)
      ======================================================================== */
 
-  function renderModule4(animatePulse = false) {
+  function renderModule4Sliders() {
     const slidersEl = document.getElementById("m4-vector-sliders");
-    const visualEl = document.getElementById("m4-dot-visual");
-    const rawMatEl = document.getElementById("m4-raw-matrix");
-    const scaledMatEl = document.getElementById("m4-scaled-matrix");
-    if (!slidersEl || !visualEl || !rawMatEl || !scaledMatEl) return;
+    if (!slidersEl) return;
 
     const qIdx = appState.m4QueryIdx;
     const kIdx = appState.m4KeyIdx;
@@ -829,32 +826,62 @@
 
     slidersEl.innerHTML = `
       <div class="vec-editor-card">
-        <div class="c-q" style="margin-bottom:6px;">Query Vector <strong>Q_${tokens[qIdx]}</strong> = [${qVec.join(", ")}]</div>
+        <div class="c-q" style="margin-bottom:6px;">Query Vector <strong>Q_${tokens[qIdx]}</strong> = <span id="m4-q-vec-text">[${qVec.join(", ")}]</span></div>
         ${qVec
           .map(
             (val, d) => `
           <div class="slider-mini-row">
             <span>q${d + 1}</span>
             <input type="range" min="-2" max="4" step="1" value="${val}" data-m4-vec="Q" data-dim="${d}" aria-label="Query dimension ${d + 1}">
-            <strong>${val}</strong>
+            <strong id="m4-q-val-${d}">${val}</strong>
           </div>`
           )
           .join("")}
       </div>
       <div class="vec-editor-card">
-        <div class="c-k" style="margin-bottom:6px;">Key Vector <strong>K_${tokens[kIdx]}</strong> = [${kVec.join(", ")}]</div>
+        <div class="c-k" style="margin-bottom:6px;">Key Vector <strong>K_${tokens[kIdx]}</strong> = <span id="m4-k-vec-text">[${kVec.join(", ")}]</span></div>
         ${kVec
           .map(
             (val, d) => `
           <div class="slider-mini-row">
             <span>k${d + 1}</span>
             <input type="range" min="-2" max="4" step="1" value="${val}" data-m4-vec="K" data-dim="${d}" aria-label="Key dimension ${d + 1}">
-            <strong>${val}</strong>
+            <strong id="m4-k-val-${d}">${val}</strong>
           </div>`
           )
           .join("")}
       </div>
     `;
+  }
+
+  function renderModule4(animatePulse = false, rebuildSliders = true) {
+    const visualEl = document.getElementById("m4-dot-visual");
+    const rawMatEl = document.getElementById("m4-raw-matrix");
+    const scaledMatEl = document.getElementById("m4-scaled-matrix");
+    if (!visualEl || !rawMatEl || !scaledMatEl) return;
+
+    if (rebuildSliders) {
+      renderModule4Sliders();
+    }
+
+    const qIdx = appState.m4QueryIdx;
+    const kIdx = appState.m4KeyIdx;
+    const qVec = appState.m4Q[qIdx];
+    const kVec = appState.m4K[kIdx];
+    const tokens = DEFAULT_E2E_DATA.tokens;
+
+    const qTextEl = document.getElementById("m4-q-vec-text");
+    const kTextEl = document.getElementById("m4-k-vec-text");
+    if (qTextEl) qTextEl.textContent = `[${qVec.join(", ")}]`;
+    if (kTextEl) kTextEl.textContent = `[${kVec.join(", ")}]`;
+    qVec.forEach((v, d) => {
+      const el = document.getElementById(`m4-q-val-${d}`);
+      if (el) el.textContent = String(v);
+    });
+    kVec.forEach((v, d) => {
+      const el = document.getElementById(`m4-k-val-${d}`);
+      if (el) el.textContent = String(v);
+    });
 
     const products = qVec.map((qVal, d) => qVal * kVec[d]);
     const rawDot = dotProduct(qVec, kVec);
@@ -966,21 +993,11 @@
      9. MODULE 6: STEP 3 — SOFTMAX PLAYGROUND
      ======================================================================== */
 
-  function renderModule6() {
+  function renderModule6Sliders() {
     const slidersEl = document.getElementById("m6-sliders");
-    const tbodyEl = document.getElementById("m6-table-body");
-    const sumExpEl = document.getElementById("m6-sum-exp");
-    const sumProbEl = document.getElementById("m6-sum-prob");
-    const svgEl = document.getElementById("m6-arc-svg");
-    if (!slidersEl || !tbodyEl) return;
-
-    const scores = appState.m6Scores;
+    if (!slidersEl) return;
     const names = ["The", "cat", "sat"];
-    const exps = scores.map((s) => Math.exp(s));
-    const sumExps = exps.reduce((a, b) => a + b, 0);
-    const probs = softmax(scores);
-
-    slidersEl.innerHTML = scores
+    slidersEl.innerHTML = appState.m6Scores
       .map(
         (s, i) => `
       <div class="score-slider-card">
@@ -992,6 +1009,32 @@
       </div>`
       )
       .join("");
+  }
+
+  function renderModule6(rebuildSliders = true) {
+    const slidersEl = document.getElementById("m6-sliders");
+    const tbodyEl = document.getElementById("m6-table-body");
+    const sumExpEl = document.getElementById("m6-sum-exp");
+    const sumProbEl = document.getElementById("m6-sum-prob");
+    const svgEl = document.getElementById("m6-arc-svg");
+    if (!slidersEl || !tbodyEl) return;
+
+    if (rebuildSliders || slidersEl.children.length === 0) {
+      renderModule6Sliders();
+    } else {
+      appState.m6Scores.forEach((s, i) => {
+        const numInput = slidersEl.querySelector(`[data-m6-input="${i}"]`);
+        const rangeInput = slidersEl.querySelector(`[data-m6-slider="${i}"]`);
+        if (numInput && document.activeElement !== numInput) numInput.value = String(s);
+        if (rangeInput && document.activeElement !== rangeInput) rangeInput.value = String(s);
+      });
+    }
+
+    const scores = appState.m6Scores;
+    const names = ["The", "cat", "sat"];
+    const exps = scores.map((s) => Math.exp(s));
+    const sumExps = exps.reduce((a, b) => a + b, 0);
+    const probs = softmax(scores);
 
     tbodyEl.innerHTML = probs
       .map(
@@ -1036,15 +1079,11 @@
      10. MODULE 7: STEP 4 — WEIGHTED SUM VALUE MIXER
      ======================================================================== */
 
-  function renderModule7() {
+  function renderModule7Controls() {
     const controlsEl = document.getElementById("m7-mixer-controls");
-    const breakdownEl = document.getElementById("m7-math-breakdown");
-    if (!controlsEl || !breakdownEl) return;
-
+    if (!controlsEl) return;
     const weights = appState.m7Weights;
     const values = appState.m7Values;
-    const output = calculateWeightedSum(weights, values);
-    const sumW = weights.reduce((a, b) => a + b, 0);
 
     controlsEl.innerHTML = values
       .map((vec, i) => {
@@ -1054,7 +1093,7 @@
           <div class="value-card">
             <div class="value-card-head">
               <strong class="c-v">V<sub>${i + 1}</sub></strong>
-              <span class="mono-badge">α<sub>${i + 1}</sub> = ${fmt(w, 2)}</span>
+              <span class="mono-badge" id="m7-w-badge-${i}">α<sub>${i + 1}</sub> = ${fmt(w, 2)}</span>
             </div>
             <label style="font-size:0.78rem;display:block;margin-bottom:4px;">
               Attention weight α<sub>${i + 1}</sub>:
@@ -1070,12 +1109,40 @@
                 )
                 .join("")}
             </div>
-            <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">
+            <div id="m7-contrib-${i}" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">
               α<sub>${i + 1}</sub>·V<sub>${i + 1}</sub> = [${contrib.map((c) => fmt(c, 2)).join(", ")}]
             </div>
           </div>`;
       })
       .join("");
+  }
+
+  function renderModule7(rebuildControls = true) {
+    const controlsEl = document.getElementById("m7-mixer-controls");
+    const breakdownEl = document.getElementById("m7-math-breakdown");
+    if (!controlsEl || !breakdownEl) return;
+
+    if (rebuildControls || controlsEl.children.length === 0) {
+      renderModule7Controls();
+    } else {
+      appState.m7Values.forEach((vec, i) => {
+        const w = appState.m7Weights[i];
+        const badge = document.getElementById(`m7-w-badge-${i}`);
+        if (badge) badge.innerHTML = `α<sub>${i + 1}</sub> = ${fmt(w, 2)}`;
+        const wSlider = controlsEl.querySelector(`[data-m7-w="${i}"]`);
+        if (wSlider && document.activeElement !== wSlider) wSlider.value = w.toFixed(2);
+        const contrib = vec.map((v) => w * v);
+        const contribEl = document.getElementById(`m7-contrib-${i}`);
+        if (contribEl) {
+          contribEl.innerHTML = `α<sub>${i + 1}</sub>·V<sub>${i + 1}</sub> = [${contrib.map((c) => fmt(c, 2)).join(", ")}]`;
+        }
+      });
+    }
+
+    const weights = appState.m7Weights;
+    const values = appState.m7Values;
+    const output = calculateWeightedSum(weights, values);
+    const sumW = weights.reduce((a, b) => a + b, 0);
 
     const dimLines = [0, 1, 2].map((d) => {
       const terms = values
