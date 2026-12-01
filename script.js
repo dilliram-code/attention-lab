@@ -1941,6 +1941,7 @@
     }
     if (!dash) return;
 
+    const totalTrackable = document.querySelectorAll(".nav-link[data-section]").length || 13;
     const pct = allQs.length ? Math.round((correct / allQs.length) * 100) : 0;
     dash.innerHTML = `
       <div class="stat-card">
@@ -1952,10 +1953,11 @@
         <div>Questions Attempted Across Modules</div>
       </div>
       <div class="stat-card">
-        <div class="stat-big">${appState.completedSections.size} / 13</div>
+        <div class="stat-big">${appState.completedSections.size} / ${totalTrackable}</div>
         <div>Learning Sections Marked Complete</div>
       </div>
     `;
+    document.dispatchEvent(new CustomEvent("attentio:quiz-updated"));
   }
 
   /* ========================================================================
