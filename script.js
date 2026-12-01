@@ -1882,6 +1882,87 @@
         ans: 0,
         why: "Adding −∞ to future positions (j > i) causes exp(−∞) = 0 in softmax, ensuring zero information leakage from future tokens.",
       },
+      {
+        id: "q13",
+        q: "In Multi-Head Attention with d_model = 512 and h = 8 equal heads, what is d_head?",
+        opts: ["64", "512", "4096"],
+        ans: 0,
+        why: "Conventionally d_model = h × d_head, so 512 / 8 = 64.",
+      },
+    ],
+    "chapter-11": [
+      {
+        id: "q14",
+        q: "How does RoPE encode token position compared to sinusoidal positional encoding?",
+        opts: [
+          "RoPE rotates Q and K vectors by position-dependent angles rather than adding a vector to X",
+          "RoPE deletes every even-indexed token",
+          "RoPE sets all Value vectors to sine waves",
+        ],
+        ans: 0,
+        why: "Rotating Q by mθ and K by nθ makes dot products depend on relative distance (m − n).",
+      },
+    ],
+    "chapter-12": [
+      {
+        id: "q15",
+        q: "Why does a Transformer block pair self-attention with a Feed-Forward Network (FFN) and residual connections?",
+        opts: [
+          "Attention mixes across tokens, the FFN transforms each token nonlinearly, and residuals preserve gradient flow",
+          "FFNs replace softmax during inference",
+          "Residual connections double sequence length",
+        ],
+        ans: 0,
+        why: "Attention alone is a linear weighted blend of Values; FFNs add token-wise nonlinearity and residuals prevent vanishing gradients.",
+      },
+    ],
+    "chapter-13": [
+      {
+        id: "q16",
+        q: "What happens to the number of entries in a dense attention score matrix when sequence length n doubles?",
+        opts: ["It grows 4× (quadratically, n²)", "It grows 2×", "It stays constant"],
+        ans: 0,
+        why: "The n × n matrix has n² entries, so (2n)² = 4n².",
+      },
+    ],
+    "chapter-14": [
+      {
+        id: "q17",
+        q: "What does a KV Cache store across autoregressive decoding steps?",
+        opts: [
+          "Past Key and Value tensors so only the new token's Q, K, V need computing",
+          "Only future masked weights",
+          "The entire training dataset",
+        ],
+        ans: 0,
+        why: "Under causal masking, Keys and Values of past tokens remain unchanged as new tokens are generated.",
+      },
+    ],
+    "chapter-15": [
+      {
+        id: "q18",
+        q: "How does Grouped-Query Attention (GQA) save inference memory?",
+        opts: [
+          "Groups of Query heads share fewer Key and Value heads (1 < h_kv < h_q)",
+          "It removes all Query projections",
+          "It runs only 1 token at a time without embeddings",
+        ],
+        ans: 0,
+        why: "Sharing KV heads across Query head groups reduces KV cache size proportionally to h_kv / h_q.",
+      },
+    ],
+    "chapter-16": [
+      {
+        id: "q19",
+        q: "How does FlashAttention reduce HBM memory usage while computing exact dense attention?",
+        opts: [
+          "By tiling Q, K, V into fast on-chip SRAM and updating softmax online without materializing the full n×n matrix in HBM",
+          "By ignoring 50% of keys randomly",
+          "By replacing dot products with addition",
+        ],
+        ans: 0,
+        why: "FlashAttention fuses operations in SRAM tiles with online softmax rescaling.",
+      },
     ],
   };
 
