@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Attentio Laboratory Styles — Real vs Toy, Break Transformer, Token Journey,
+   Attention X-Ray, Tensor Inspector, Performance Lab, History & Research.
+   ========================================================================== */
+
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lab-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .lab-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-sidebar-box {
+  background: rgba(11, 18, 32, 0.48);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html[data-theme="light"] .lab-sidebar-box {
+  background: #F8FAFC;
+}
+
+.exp-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-nav-btn {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.exp-nav-btn:hover {
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.exp-nav-btn.active {
+  background: var(--blue-q-soft);
+  border-color: var(--blue-q);
+  color: var(--text-primary);
+}
+
+.exp-nav-btn.done {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+/* Prediction Gate */
+.prediction-gate {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: rgba(167, 139, 250, 0.1);
+  border: 1px solid var(--purple-k-border);
+  margin-block: 12px;
+}
+
+.prediction-gate h4 {
+  color: var(--purple-k);
+  margin-block-end: 6px;
+}
+
+/* Before / After Comparison */
+.before-after-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-block: 12px;
+}
+
+.ba-card {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 18, 32, 0.45);
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme="light"] .ba-card {
+  background: #F8FAFC;
+}
+
+.ba-card.ba-after {
+  border-color: var(--cyan);
+}
+
+/* Token Journey Stepper */
+.journey-stepper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 6px;
+  margin-block: 12px;
+}
+
+.journey-stage-btn {
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.journey-stage-btn.active {
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.journey-stage-btn.visited {
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+/* Real vs Toy Transformer */
+.model-status-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 18, 32, 0.5);
+  border: 1px solid var(--border-strong);
+  font-size: 0.86rem;
+}
+
+html[data-theme="light"] .model-status-box {
+  background: #F8FAFC;
+}
+
+.real-tokens-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 10px;
+}
+
+.real-token-chip {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.real-token-chip.active {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
+/* Tensor Inspector & Precision Explorer */
+.tensor-table-wrap {
+  overflow-x: auto;
+}
+
+.precision-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.precision-card {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 18, 32, 0.45);
+  border: 1px solid var(--border-subtle);
+}
+
+html[data-theme="light"] .precision-card {
+  background: #F8FAFC;
+}
+
+/* Research Timeline & Paper Cards */
+.timeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px 16px;
+}
+
+.timeline-pill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timeline-pill.active,
+.timeline-pill:hover {
+  background: var(--purple-k-soft);
+  border-color: var(--purple-k);
+  color: var(--text-primary);
+}
+
+.papers-grid,
+.saved-exp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.paper-card,
+.saved-exp-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+/* X-Ray Connection View */
+.xray-connections-svg {
+  width: 100%;
+  min-inline-size: 480px;
+  height: 170px;
+  display: block;
+}
