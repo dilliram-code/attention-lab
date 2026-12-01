@@ -2089,7 +2089,8 @@
   };
 
   function updateProgressUI() {
-    const totalTrackable = 13;
+    const navItems = document.querySelectorAll(".nav-link[data-section]");
+    const totalTrackable = navItems.length || 13;
     const count = appState.completedSections.size;
     const pct = Math.round((count / totalTrackable) * 100);
 
@@ -2100,7 +2101,7 @@
     if (bar) bar.setAttribute("aria-valuenow", String(pct));
     if (fill) fill.style.width = `${pct}%`;
 
-    document.querySelectorAll(".nav-link[data-section]").forEach((link) => {
+    navItems.forEach((link) => {
       const done = appState.completedSections.has(link.dataset.section);
       link.classList.toggle("completed", done);
     });
@@ -2114,6 +2115,7 @@
     });
 
     renderQuizDashboard();
+    document.dispatchEvent(new CustomEvent("attentio:progress-updated"));
   }
 
   function updateAttentionVisualization() {
@@ -2502,10 +2504,32 @@
     });
 
     // E2E controls
+    document.getElementById("e2e-prev-btn")?.addEventListener("click", () => {
+      appState.e2e.activeStage =
+        (appState.e2e.activeStage - 1 + E2E_STAGES.length) % E2E_STAGES.length;
+      renderE2ECalculator();
+    });
     document.getElementById("e2e-next-btn")?.addEventListener("click", () => {
       appState.e2e.activeStage = (appState.e2e.activeStage + 1) % E2E_STAGES.length;
       appState.e2e.revealedUpTo = Math.max(appState.e2e.revealedUpTo, appState.e2e.activeStage);
       renderE2ECalculator();
+    });
+    let e2eReplayTimer = null;
+    document.getElementById("e2e-replay-btn")?.addEventListener("click", () => {
+      if (e2eReplayTimer) clearInterval(e2eReplayTimer);
+      appState.e2e.activeStage = 0;
+      appState.e2e.revealedUpTo = 0;
+      renderE2ECalculator();
+      e2eReplayTimer = setInterval(() => {
+        if (appState.e2e.activeStage >= E2E_STAGES.length - 1) {
+          clearInterval(e2eReplayTimer);
+          e2eReplayTimer = null;
+          return;
+        }
+        appState.e2e.activeStage += 1;
+        appState.e2e.revealedUpTo = Math.max(appState.e2e.revealedUpTo, appState.e2e.activeStage);
+        renderE2ECalculator();
+      }, 900);
     });
     document.getElementById("e2e-all-btn")?.addEventListener("click", () => {
       appState.e2e.activeStage = 6;
@@ -2517,6 +2541,7 @@
       renderE2ECalculator();
     });
     document.getElementById("e2e-reset-btn")?.addEventListener("click", () => {
+      if (e2eReplayTimer) clearInterval(e2eReplayTimer);
       appState.e2e.X = cloneMatrix(DEFAULT_E2E_DATA.X);
       appState.e2e.W_Q = cloneMatrix(DEFAULT_E2E_DATA.W_Q);
       appState.e2e.W_K = cloneMatrix(DEFAULT_E2E_DATA.W_K);
@@ -2734,6 +2759,55 @@
       sections.forEach((sec) => observer.observe(sec));
     }
   }
+
+  // Expose existing Attentio Math Engine, State, Helpers & Renderers for modular add-ons
+  window.Attentio = {
+    math: {
+      assertMatrix,
+      dotProduct,
+      transposeMatrix,
+      matrixMultiply,
+      scaleScores,
+      applyCausalMask,
+      softmax,
+      softmaxMatrix,
+      calculateWeightedSum,
+      calculateAttention,
+      calculateFullSelfAttention,
+    },
+    state: appState,
+    defaults: DEFAULT_E2E_DATA,
+    helpers: {
+      fmt,
+      escapeHtml,
+      cloneMatrix,
+      typesetMath,
+      updateInspector,
+      renderMatrix,
+      renderHeatmap,
+      drawAttentionArcs,
+      getM1WeightsForToken,
+    },
+    renderers: {
+      renderModule1,
+      renderModule2,
+      renderModule3,
+      renderModule4,
+      renderModule5,
+      renderModule6,
+      renderModule7,
+      renderE2EInputs,
+      renderE2ECalculator,
+      renderHeatmapSection,
+      renderSection7,
+      renderCrossAttentionDemo,
+      renderCausalMasking,
+      renderMultiHead,
+      updateAttentionVisualization,
+      updateProgressUI,
+      renderAll,
+    },
+  };
 
   // Initialize once DOM is ready
   document.addEventListener("DOMContentLoaded", () => {
